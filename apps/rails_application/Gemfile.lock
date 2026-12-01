@@ -2,15 +2,6 @@ GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
   revision: 01d2f7cef802f69164b1917caeffed1d6c2af965
   branch: master
-  glob: aggregate_root/*.gemspec
-  specs:
-    aggregate_root (3.2.0)
-      ruby_event_store (= 3.2.0)
-
-GIT
-  remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 01d2f7cef802f69164b1917caeffed1d6c2af965
-  branch: master
   glob: contrib/ruby_event_store-process_manager/*.gemspec
   specs:
     ruby_event_store-process_manager (0.2.0)
@@ -18,47 +9,56 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 01d2f7cef802f69164b1917caeffed1d6c2af965
+  revision: 06576408620104426144e2495c5b9d7a5f23ede4
+  branch: master
+  glob: aggregate_root/*.gemspec
+  specs:
+    aggregate_root (3.3.0)
+      ruby_event_store (= 3.3.0)
+
+GIT
+  remote: https://github.com/RailsEventStore/rails_event_store.git
+  revision: 06576408620104426144e2495c5b9d7a5f23ede4
   branch: master
   glob: rails_event_store/*.gemspec
   specs:
-    rails_event_store (3.2.0)
+    rails_event_store (3.3.0)
       activejob (>= 6.0)
       activemodel (>= 6.0)
       activesupport (>= 6.0)
-      aggregate_root (= 3.2.0)
+      aggregate_root (= 3.3.0)
       arkency-command_bus (>= 0.4)
-      ruby_event_store (= 3.2.0)
-      ruby_event_store-active_record (= 3.2.0)
-      ruby_event_store-browser (= 3.2.0)
+      ruby_event_store (= 3.3.0)
+      ruby_event_store-active_record (= 3.3.0)
+      ruby_event_store-browser (= 3.3.0)
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 01d2f7cef802f69164b1917caeffed1d6c2af965
+  revision: 06576408620104426144e2495c5b9d7a5f23ede4
   branch: master
   glob: ruby_event_store-active_record/*.gemspec
   specs:
-    ruby_event_store-active_record (3.2.0)
+    ruby_event_store-active_record (3.3.0)
       activerecord (>= 6.0)
-      ruby_event_store (= 3.2.0)
+      ruby_event_store (= 3.3.0)
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 01d2f7cef802f69164b1917caeffed1d6c2af965
+  revision: 06576408620104426144e2495c5b9d7a5f23ede4
   branch: master
   glob: ruby_event_store-browser/*.gemspec
   specs:
-    ruby_event_store-browser (3.2.0)
+    ruby_event_store-browser (3.3.0)
       rack
-      ruby_event_store (= 3.2.0)
+      ruby_event_store (= 3.3.0)
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 01d2f7cef802f69164b1917caeffed1d6c2af965
+  revision: 06576408620104426144e2495c5b9d7a5f23ede4
   branch: master
   glob: ruby_event_store/*.gemspec
   specs:
-    ruby_event_store (3.2.0)
+    ruby_event_store (3.3.0)
       concurrent-ruby (~> 1.0, >= 1.1.6)
 
 PATH
@@ -452,6 +452,7 @@ DEPENDENCIES
   aggregate_root!
   arbre
   archspec (~> 1.2)
+  arkency-command_bus
   bootsnap (>= 1.9.2)
   bundler-audit
   byebug

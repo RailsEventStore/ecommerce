@@ -20,6 +20,7 @@ gem "tailwindcss-rails"
 gem "jbuilder"
 
 gem "rails_event_store", ">= 3.1.0", "< 4.0"
+gem "aggregate_root"
 gem "arkency-command_bus"
 gem "infra", path: "../../infra"
 
