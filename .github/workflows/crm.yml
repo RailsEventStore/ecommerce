@@ -60,7 +60,6 @@ jobs:
           RAILS_ENV: test
 
   mutate:
-    if: ${{ false }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -92,7 +91,6 @@ jobs:
         continue-on-error: true
 
   app-mutate:
-    if: ${{ false }}
     runs-on: ubuntu-24.04
     services:
       postgres:

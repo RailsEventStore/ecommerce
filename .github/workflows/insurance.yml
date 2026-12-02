@@ -28,7 +28,6 @@ jobs:
           DATABASE_URL: "postgres://postgres:secret@localhost:5432/insurance_test"
           RAILS_ENV: test
   mutate:
-    if: ${{ false }}
     runs-on: ubuntu-24.04
     services:
       postgres:

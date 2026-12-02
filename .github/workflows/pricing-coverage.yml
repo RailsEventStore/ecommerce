@@ -29,7 +29,6 @@ jobs:
       - name: Run tests
         run: make -C domains/pricing test
   mutate:
-    if: ${{ false }}
     needs: test
     runs-on: ubuntu-24.04
     steps:
