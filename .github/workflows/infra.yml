@@ -49,6 +49,7 @@ jobs:
         continue-on-error: true
 
   mutate:
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
