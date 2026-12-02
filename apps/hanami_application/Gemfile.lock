@@ -357,7 +357,7 @@ GEM
     tsort (0.2.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
-    uri (1.1.1)
+    uri (1.1.2)
     xpath (3.2.0)
       nokogiri (~> 1.8)
     zeitwerk (2.8.3)
