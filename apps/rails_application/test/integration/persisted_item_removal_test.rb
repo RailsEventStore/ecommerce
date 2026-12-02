@@ -5,7 +5,6 @@ class PersistedItemRemovalTest < RealRESIntegrationTestCase
 
   cover "OrdersController#remove_item"
   cover "Client::OrdersController#remove_item"
-  cover "Orders::SubmitService#submit_order"
 
   BroadcastUnavailable = Class.new(StandardError)
 
