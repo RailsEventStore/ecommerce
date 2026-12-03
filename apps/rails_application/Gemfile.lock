@@ -150,7 +150,7 @@ GEM
       securerandom (>= 0.3)
       tzinfo (~> 2.0, >= 2.0.5)
       uri (>= 0.13.1)
-    arbre (2.2.1)
+    arbre (2.2.2)
       activesupport (>= 7.0)
     archspec (1.2.0)
       herb (~> 0.11.0)
