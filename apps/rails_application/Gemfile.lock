@@ -263,7 +263,7 @@ GEM
       net-imap
       net-pop
       net-smtp
-    marcel (1.1.0)
+    marcel (1.1.1)
     mini_mime (1.1.5)
     minitest (6.0.6)
       drb (~> 2.0)
