@@ -157,9 +157,7 @@ GEM
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
     ice_nine (0.11.2)
-    image_processing (1.14.0)
-      mini_magick (>= 4.9.5, < 6)
-      ruby-vips (>= 2.0.17, < 3)
+    image_processing (2.2.2)
     importmap-rails (2.2.3)
       actionpack (>= 6.0.0)
       activesupport (>= 6.0.0)
@@ -198,8 +196,6 @@ GEM
       net-pop
       net-smtp
     marcel (1.2.1)
-    mini_magick (5.3.1)
-      logger
     mini_mime (1.1.5)
     minitest (6.0.6)
       drb (~> 2.0)
@@ -463,7 +459,7 @@ DEPENDENCIES
   brakeman
   bundler-audit
   debug
-  image_processing (~> 1.2)
+  image_processing (~> 2.2)
   importmap-rails
   infra!
   jbuilder
@@ -475,6 +471,7 @@ DEPENDENCIES
   rails (~> 8.1.3)
   rails_event_store (>= 3.1, < 4.0)
   rubocop-rails-omakase
+  ruby-vips (~> 2.3)
   ruby_event_store-process_manager (~> 0.2.0)
   solid_cable
   solid_cache
