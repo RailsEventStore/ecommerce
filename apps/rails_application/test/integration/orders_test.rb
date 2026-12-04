@@ -90,25 +90,22 @@ class OrdersTest < InMemoryRESIntegrationTestCase
 
   def test_orders_pagination
     get "/orders"
-    store_id = cookies[:current_store_id]
-    other_store_id = register_store("Store 2")
-    post switch_store_path, params: { store_id: other_store_id }
-    other_store_order_id = create_order
-    post switch_store_path, params: { store_id: store_id }
-    oldest_order_id = create_order
+    @store_id = cookies[:current_store_id]
+    @other_store_order_id = create_order_in_store(register_store("Store 2"))
+    @oldest_order_id = create_order_in_store(@store_id)
     10.times { create_order }
 
     get "/orders"
     assert_response(:success)
     assert_select("tbody tr", 10)
-    assert_select("a[href='/orders/#{oldest_order_id}']", 0)
+    assert_select("a[href='/orders/#{@oldest_order_id}']", 0)
     assert_select("a[href=?]", "/?page=2", text: "2")
 
     get "/orders", params: { page: "2" }
     assert_response(:success)
     assert_select("tbody tr", 1)
-    assert_select("a[href='/orders/#{oldest_order_id}']")
-    assert_select("a[href='/orders/#{other_store_order_id}']", 0)
+    assert_select("a[href='/orders/#{@oldest_order_id}']")
+    assert_select("a[href='/orders/#{@other_store_order_id}']", 0)
 
     get "/orders", params: { page: "3" }
     assert_response(:success)
@@ -118,7 +115,7 @@ class OrdersTest < InMemoryRESIntegrationTestCase
       get path
       assert_response(:success)
       assert_select("tbody tr", 10)
-      assert_select("a[href='/orders/#{oldest_order_id}']", 0)
+      assert_select("a[href='/orders/#{@oldest_order_id}']", 0)
     end
   end
 
@@ -561,6 +558,11 @@ class OrdersTest < InMemoryRESIntegrationTestCase
       value,
       Rails.configuration.payment_gateway.call.authorized_transactions[0][1]
     )
+  end
+
+  def create_order_in_store(store_id)
+    post switch_store_path, params: { store_id: store_id }
+    create_order
   end
 
   def apply_discount_10_percent(order_id)
