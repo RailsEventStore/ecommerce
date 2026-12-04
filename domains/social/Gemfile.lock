@@ -95,7 +95,7 @@ GEM
     prism (1.9.0)
     racc (1.8.1)
     rake (13.4.2)
-    rbs (4.0.3)
+    rbs (4.2.0)
       logger
       prism (>= 1.6.0)
       tsort
