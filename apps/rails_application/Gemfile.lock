@@ -391,7 +391,7 @@ GEM
     securerandom (0.4.1)
     skylight (7.1.0)
       activesupport (>= 7.2.0)
-    sorbet-runtime (0.6.13739)
+    sorbet-runtime (0.6.13741)
     sprockets (4.2.2)
       concurrent-ruby (~> 1.0)
       logger
