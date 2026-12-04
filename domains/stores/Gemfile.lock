@@ -87,7 +87,7 @@ GEM
       mutant (= 0.15.1)
       mutex_m (~> 0.2)
     mutex_m (0.3.0)
-    parser (3.3.11.1)
+    parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
     pp (0.6.4)

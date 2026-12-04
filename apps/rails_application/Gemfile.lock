@@ -308,7 +308,7 @@ GEM
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
     ostruct (0.6.3)
-    parser (3.3.11.1)
+    parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
     pg (1.6.3)
