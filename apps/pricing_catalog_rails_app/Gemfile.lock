@@ -267,7 +267,7 @@ GEM
     regexp_parser (2.11.3)
     reline (0.6.3)
       io-console (~> 0.5)
-    rexml (3.4.4)
+    rexml (3.4.5)
     ruby_event_store (3.3.0)
       concurrent-ruby (~> 1.0, >= 1.1.6)
     ruby_event_store-active_record (3.3.0)
