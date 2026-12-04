@@ -104,7 +104,7 @@ GEM
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
-    regexp_parser (2.12.0)
+    regexp_parser (2.13.4)
     reline (0.6.3)
       io-console (~> 0.5)
     ruby_event_store (3.3.0)
