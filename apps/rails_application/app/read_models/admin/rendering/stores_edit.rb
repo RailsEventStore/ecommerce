@@ -16,8 +16,8 @@ module Admin
             input type: "hidden", name: "_method", value: "patch"
 
             div do
-              label "Name", for: "name", class: "block font-bold"
-              input type: "text", name: "name", value: store.name, required: true, class: "mt-1 focus:ring-blue-500 focus:border-blue-500 block shadow-xs sm:text-sm border-gray-300 rounded-md", data: { turbo_permanent: true }
+              label "Name", for: "edit_store_name", class: "block font-bold"
+              input type: "text", name: "name", id: "edit_store_name", value: store.name, required: true, class: "mt-1 focus:ring-blue-500 focus:border-blue-500 block shadow-xs sm:text-sm border-gray-300 rounded-md", "data-turbo-permanent": true
             end
 
             if alert

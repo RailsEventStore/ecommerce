@@ -13,11 +13,11 @@ module Admin
         insert_tag Admin::Arbre::TurboFrame, id: "create_store" do
           form action: admin_stores_path, method: :post, id: "form" do
             input type: "hidden", name: "authenticity_token", value: form_authenticity_token
-            input type: "hidden", name: "store_id", value: store_id, data: { turbo_permanent: true }
+            input type: "hidden", name: "store_id", value: store_id, id: "new_store_id", "data-turbo-permanent": true
 
             div do
-              label "Name", for: "name", class: "block font-bold"
-              input type: "text", name: "name", value: "", required: true, class: "mt-1 focus:ring-blue-500 focus:border-blue-500 block shadow-xs sm:text-sm border-gray-300 rounded-md", data: { turbo_permanent: true }
+              label "Name", for: "new_store_name", class: "block font-bold"
+              input type: "text", name: "name", id: "new_store_name", value: "", required: true, class: "mt-1 focus:ring-blue-500 focus:border-blue-500 block shadow-xs sm:text-sm border-gray-300 rounded-md", "data-turbo-permanent": true
             end
 
             if alert

@@ -8,6 +8,9 @@ class AdminStoresTest < InMemoryRESIntegrationTestCase
 
     get "/admin/stores/new"
     assert_response :success
+    assert_select("input#new_store_id[name='store_id'][data-turbo-permanent]")
+    assert_select("label[for='new_store_name']", "Name")
+    assert_select("input#new_store_name[name='name'][data-turbo-permanent]")
 
     store_id = css_select("input[name='store_id']").first["value"]
 
@@ -29,6 +32,8 @@ class AdminStoresTest < InMemoryRESIntegrationTestCase
 
     get "/admin/stores/#{store_id}/edit"
     assert_response :success
+    assert_select("label[for='edit_store_name']", "Name")
+    assert_select("input#edit_store_name[name='name'][data-turbo-permanent]")
 
     patch "/admin/stores/#{store_id}", params: {
       name: "Store 2"
