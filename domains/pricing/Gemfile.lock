@@ -114,7 +114,7 @@ GEM
     securerandom (0.4.1)
     sorbet-runtime (0.6.13739)
     stringio (3.2.0)
-    timecop (0.9.10)
+    timecop (0.9.11)
     tsort (0.2.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
