@@ -334,7 +334,7 @@ GEM
       activesupport (>= 6.0)
       ruby_event_store (>= 2.0.0, < 4.0.0)
     securerandom (0.4.1)
-    sequel (5.107.0)
+    sequel (5.111.0)
       bigdecimal
     shellany (0.0.1)
     sqlite3 (2.10.2)
