@@ -53,8 +53,7 @@ GEM
     connection_pool (2.4.1)
     date (3.4.1)
     diff-lcs (1.6.2)
-    drb (2.2.0)
-      ruby2_keywords
+    drb (2.2.3)
     dry-core (1.2.0)
       concurrent-ruby (~> 1.0)
       logger
@@ -121,7 +120,6 @@ GEM
     regexp_parser (2.10.0)
     reline (0.6.1)
       io-console (~> 0.5)
-    ruby2_keywords (0.0.5)
     ruby_event_store-transformations (0.2.0)
       activesupport (>= 6.0)
       ruby_event_store (>= 2.0.0, < 4.0.0)
