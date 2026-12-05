@@ -173,7 +173,7 @@ GEM
     connection_pool (3.0.3)
     crass (1.0.9)
     date (3.6.0)
-    diff-lcs (2.0.0)
+    diff-lcs (2.1.0)
     dotenv (3.2.0)
     dotenv-rails (3.2.0)
       dotenv (= 3.2.0)
