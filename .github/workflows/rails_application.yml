@@ -26,6 +26,25 @@ jobs:
           working-directory: apps/rails_application
       - name: Check component dependencies
         run: make -C apps/rails_application archspec
+  assets:
+    runs-on: ubuntu-24.04
+    env:
+      RAILS_ENV: production
+      SECRET_KEY_BASE_DUMMY: 1
+      DATABASE_URL: "postgres://localhost/precompile"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ruby-4.0.10
+          bundler-cache: true
+          working-directory: apps/rails_application
+      - name: Precompile assets
+        run: bin/rails assets:precompile
+        working-directory: apps/rails_application
+      - name: Precompile assets with existing manifest
+        run: bin/rails assets:precompile
+        working-directory: apps/rails_application
   test:
     runs-on: ubuntu-24.04
     services:
@@ -81,7 +100,7 @@ jobs:
       fail-fast: false
     env:
       WORKING_DIRECTORY: apps/rails_application
-    needs: [ test, architecture, archspec ]
+    needs: [ test, architecture, archspec, assets ]
     if: ${{ github.ref == 'refs/heads/master' }}
     steps:
       - name: Install Heroku CLI
