@@ -318,7 +318,7 @@ GEM
       dry-core (~> 1.0)
       dry-initializer (~> 3.2)
       rom-core (~> 5.4)
-    rom-sql (3.7.0)
+    rom-sql (3.8.0)
       dry-core (~> 1.1)
       dry-types (~> 1.8)
       rom (~> 5.4)
