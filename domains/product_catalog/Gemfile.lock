@@ -122,7 +122,7 @@ GEM
       parser (>= 3.3.0)
       prism (>= 1.5.1)
     uri (1.1.2)
-    zeitwerk (2.7.5)
+    zeitwerk (2.8.3)
 
 PLATFORMS
   arm64-darwin
