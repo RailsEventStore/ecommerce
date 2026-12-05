@@ -91,7 +91,7 @@ GEM
     dry-operation (1.1.0)
       dry-monads (~> 1.6)
       zeitwerk (~> 2.6)
-    dry-schema (1.16.0)
+    dry-schema (1.17.0)
       concurrent-ruby (~> 1.0)
       dry-configurable (~> 1.0, >= 1.0.1)
       dry-core (~> 1.1)
