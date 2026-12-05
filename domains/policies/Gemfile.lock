@@ -113,7 +113,7 @@ GEM
       activesupport (>= 6.0)
       ruby_event_store (>= 2.0.0, < 4.0.0)
     securerandom (0.4.1)
-    sorbet-runtime (0.6.13741)
+    sorbet-runtime (0.6.13743)
     tsort (0.2.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
