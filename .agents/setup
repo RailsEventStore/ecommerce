@@ -2,6 +2,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+mise_version="2026.12.4"
 ruby_version="4.0.10"
 bundler_version="$(awk '/^BUNDLED WITH$/ { getline; print $1 }' "$repo_root/apps/rails_application/Gemfile.lock")"
 
@@ -23,9 +24,9 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
   sqlite3 \
   zlib1g-dev
 
-if [[ ! -x "$HOME/.local/bin/mise" ]]; then
-  echo "Installing mise"
-  curl --proto '=https' --tlsv1.2 -sSf https://mise.run | sh
+if [[ "$("$HOME/.local/bin/mise" --version 2>/dev/null | awk '{ print $1 }')" != "$mise_version" ]]; then
+  echo "Installing mise $mise_version"
+  curl --proto '=https' --tlsv1.2 -sSf --compressed https://mise.run | MISE_VERSION="v$mise_version" sh
 fi
 
 mkdir -p "$HOME/.config/ecommerce"
@@ -50,6 +51,11 @@ eval "$(mise env --shell bash)"
 if ! gem list --installed bundler --version "$bundler_version" >/dev/null; then
   gem install bundler --version "$bundler_version" --no-document
 fi
+
+node_version="$(mise latest "node@$(cat "$repo_root/.nvmrc")")"
+echo "Installing Node $node_version"
+mise use --global "node@$node_version"
+eval "$(mise env --shell bash)"
 
 echo "Starting PostgreSQL"
 postgres_version="$(pg_lsclusters --no-header | awk 'NR == 1 { print $1 }')"
