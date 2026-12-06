@@ -152,7 +152,7 @@ GEM
       uri (>= 0.13.1)
     arbre (2.2.2)
       activesupport (>= 7.0)
-    archspec (1.3.0)
+    archspec (1.3.1)
       herb (>= 0.11.2, < 0.12)
       prism (~> 2.0)
       rubydex (~> 0.4.0)
