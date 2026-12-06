@@ -15,6 +15,7 @@ gem "dry-operation", ">= 1.0.1"
 gem "dry-validation", "~> 1.11"
 gem "i18n", "~> 1.14"
 gem "puma", ">= 7.1"
+gem "psych"
 gem "rake"
 
 gem "infra", path: "../../infra"
