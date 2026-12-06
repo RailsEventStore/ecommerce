@@ -222,7 +222,7 @@ GEM
     herb (0.11.3-x86_64-darwin)
     herb (0.11.3-x86_64-linux-gnu)
     herb (0.11.3-x86_64-linux-musl)
-    honeybadger (6.5.3)
+    honeybadger (6.10.2)
       logger
       ostruct
     i18n (1.15.2)
