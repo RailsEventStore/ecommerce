@@ -14,6 +14,9 @@ gem "etc", require: false
 gem "fileutils", require: false
 gem "tempfile", require: false
 gem "tmpdir", require: false
+gem "digest", require: false
+gem "strscan", require: false
+gem "zlib", require: false
 gem "bootsnap", ">= 1.9.2", require: false
 gem "honeybadger"
 gem "skylight"

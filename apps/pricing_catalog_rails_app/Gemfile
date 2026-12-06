@@ -15,6 +15,9 @@ gem "etc", require: false
 gem "fileutils", require: false
 gem "tempfile", require: false
 gem "tmpdir", require: false
+gem "digest", require: false
+gem "strscan", require: false
+gem "zlib", require: false
 
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"

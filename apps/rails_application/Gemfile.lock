@@ -175,6 +175,7 @@ GEM
     date (3.6.0)
     delegate (0.7.0)
     diff-lcs (2.1.0)
+    digest (3.3.0)
     dotenv (3.2.0)
     dotenv-rails (3.2.0)
       dotenv (= 3.2.0)
@@ -438,6 +439,7 @@ GEM
     stimulus-rails (1.3.4)
       railties (>= 6.0.0)
     stringio (3.2.0)
+    strscan (3.1.8)
     tailwindcss-rails (4.7.0)
       railties (>= 7.0.0)
       tailwindcss-ruby (~> 4.0)
@@ -472,6 +474,7 @@ GEM
       websocket-extensions (>= 0.2.0)
     websocket-extensions (0.3.0)
     zeitwerk (2.8.3)
+    zlib (3.3.0)
 
 PLATFORMS
   aarch64-linux
@@ -495,6 +498,7 @@ DEPENDENCIES
   bundler-audit
   byebug
   delegate
+  digest
   dotenv-rails
   etc
   fileutils
@@ -523,11 +527,13 @@ DEPENDENCIES
   skylight
   sprockets-rails
   stimulus-rails
+  strscan
   tailwindcss-rails (~> 4.0)
   tempfile
   tmpdir
   turbo-rails
   tzinfo-data
+  zlib
 
 RUBY VERSION
   ruby 4.0.10p0

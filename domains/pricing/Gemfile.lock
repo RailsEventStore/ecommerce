@@ -38,6 +38,7 @@ GEM
     date (3.6.0)
     delegate (0.7.0)
     diff-lcs (2.1.0)
+    digest (3.3.0)
     drb (2.2.3)
     dry-core (1.2.0)
       concurrent-ruby (~> 1.0)
@@ -126,6 +127,7 @@ GEM
     securerandom (0.4.1)
     sorbet-runtime (0.6.13743)
     stringio (3.2.0)
+    strscan (3.1.8)
     tempfile (0.3.2)
     timecop (0.9.11)
     tmpdir (0.3.2)
@@ -148,12 +150,14 @@ PLATFORMS
 
 DEPENDENCIES
   delegate
+  digest
   etc
   fileutils
   infra!
   minitest (~> 6.1)!
   mutant-minitest (= 0.17.1)!
   psych
+  strscan
   tempfile
   timecop
   tmpdir

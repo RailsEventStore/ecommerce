@@ -21,6 +21,8 @@ gem "etc", require: false
 gem "fileutils", require: false
 gem "tempfile", require: false
 gem "tmpdir", require: false
+gem "digest", require: false
+gem "zlib", require: false
 gem "rake"
 
 gem "infra", path: "../../infra"
