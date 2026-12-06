@@ -3,7 +3,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ruby_version="4.0.10"
-bundler_version="2.6.9"
+bundler_version="$(awk '/^BUNDLED WITH$/ { getline; print $1 }' "$repo_root/apps/rails_application/Gemfile.lock")"
 
 echo "Installing system dependencies"
 sudo apt-get update
@@ -46,7 +46,9 @@ echo "Installing Ruby $ruby_version"
 mise install "ruby@$ruby_version"
 mise use --global "ruby@$ruby_version"
 eval "$(mise env --shell bash)"
-gem install bundler --version "$bundler_version" --no-document
+if ! gem list --installed bundler --version "$bundler_version" >/dev/null; then
+  gem install bundler --version "$bundler_version" --no-document
+fi
 
 echo "Starting PostgreSQL"
 postgres_version="$(pg_lsclusters --no-header | awk 'NR == 1 { print $1 }')"
