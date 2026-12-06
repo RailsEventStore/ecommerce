@@ -11,11 +11,13 @@ on:
       - "apps/rails_application/Gemfile.lock"
       - "apps/rails_application/.mutant.yml"
       - ".github/workflows/rails_application-coverage.yml"
+      - ".github/mutant-report.jq"
   pull_request:
     paths:
       - "apps/rails_application/Gemfile.lock"
       - "apps/rails_application/.mutant.yml"
       - ".github/workflows/rails_application-coverage.yml"
+      - ".github/mutant-report.jq"
   schedule:
     - cron: '0 17 * * *'
 jobs:
@@ -67,6 +69,22 @@ jobs:
           DATABASE_URL: "postgres://postgres:secret@localhost:5432/cqrs-es-sample-with-res_test"
           RAILS_ENV: test
           MUTANT_OPTS: --jobs 4
+      - name: Write mutation report
+        if: always()
+        working-directory: apps/rails_application
+        run: |
+          session=$(ls -t .mutant/results/*.json.gz 2>/dev/null | head -1)
+          [ -n "$session" ] || exit 0
+          mkdir -p tmp
+          zcat "$session" | jq -f ../../.github/mutant-report.jq > tmp/mutant-report.json
+          jq '{session_id, mutant_version, subjects, mutations, timeouts, not_covered, flagged: [.flagged[] | {subject, mutation, criteria, timeout: .isolation.timeout}]}' tmp/mutant-report.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: mutant-report
+          path: apps/rails_application/tmp/mutant-report.json
+          if-no-files-found: ignore
+          retention-days: 30
   notify:
     needs: [test, mutate]
     runs-on: ubuntu-24.04
