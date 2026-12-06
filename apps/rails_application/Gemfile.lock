@@ -276,16 +276,17 @@ GEM
       drb (~> 2.0)
       prism (>= 1.5, < 3)
     msgpack (1.8.7)
-    mutant (0.15.1)
+    mutant (0.17.1)
       diff-lcs (>= 1.6, < 3)
       irb (~> 1.15)
       parser (~> 3.3.10)
       regexp_parser (~> 2.10)
+      securerandom (>= 0.3)
       sorbet-runtime (~> 0.6.0)
-      unparser (~> 0.8.2)
-    mutant-minitest (0.15.1)
+      unparser (>= 0.8.2, < 0.10)
+    mutant-minitest (0.17.1)
       minitest (>= 5.11, < 7)
-      mutant (= 0.15.1)
+      mutant (= 0.17.1)
       mutex_m (~> 0.2)
     mutex_m (0.3.0)
     net-imap (0.6.8)
@@ -442,7 +443,7 @@ GEM
       concurrent-ruby (~> 1.0)
     tzinfo-data (1.2026.6)
       tzinfo (>= 1.0.0)
-    unparser (0.8.2)
+    unparser (0.9.0)
       diff-lcs (>= 1.6, < 3)
       parser (>= 3.3.0)
       prism (>= 1.5.1)
@@ -483,8 +484,8 @@ DEPENDENCIES
   judoscale-rails
   kaminari
   listen (~> 3.3)
-  minitest (~> 6.0)!
-  mutant-minitest (= 0.15.1)!
+  minitest (~> 6.1)!
+  mutant-minitest (= 0.17.1)!
   pg (~> 1.5)
   psych
   puma

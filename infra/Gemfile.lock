@@ -88,19 +88,20 @@ GEM
       reline (>= 0.4.2)
     json (3.2.0)
     logger (1.7.0)
-    minitest (6.0.2)
+    minitest (6.1.0)
       drb (~> 2.0)
-      prism (~> 1.5)
-    mutant (0.15.1)
+      prism (>= 1.5, < 3)
+    mutant (0.17.1)
       diff-lcs (>= 1.6, < 3)
       irb (~> 1.15)
       parser (~> 3.3.10)
       regexp_parser (~> 2.10)
+      securerandom (>= 0.3)
       sorbet-runtime (~> 0.6.0)
-      unparser (~> 0.8.2)
-    mutant-minitest (0.15.1)
+      unparser (>= 0.8.2, < 0.10)
+    mutant-minitest (0.17.1)
       minitest (>= 5.11, < 7)
-      mutant (= 0.15.1)
+      mutant (= 0.17.1)
       mutex_m (~> 0.2)
     mutex_m (0.3.0)
     parser (3.3.14.0)
@@ -109,7 +110,10 @@ GEM
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
-    prism (1.9.0)
+    prism (2.1.0)
+    prism (2.1.0-arm64-darwin)
+    prism (2.1.0-x86_64-darwin)
+    prism (2.1.0-x86_64-linux-gnu)
     psych (5.5.1)
       date
       stringio
@@ -136,7 +140,7 @@ GEM
     tsort (0.2.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
-    unparser (0.8.2)
+    unparser (0.9.0)
       diff-lcs (>= 1.6, < 3)
       parser (>= 3.3.0)
       prism (>= 1.5.1)
@@ -152,8 +156,8 @@ PLATFORMS
 DEPENDENCIES
   aggregate_root!
   infra!
-  minitest (~> 6.0)!
-  mutant-minitest (= 0.15.1)!
+  minitest (~> 6.1)!
+  mutant-minitest (= 0.17.1)!
   psych
   ruby_event_store!
 

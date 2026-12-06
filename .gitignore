@@ -1,3 +1,4 @@
 .ruby-version
 .tool-versions
 /events_catalog/
+.mutant/
