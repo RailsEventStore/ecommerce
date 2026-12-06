@@ -396,7 +396,7 @@ GEM
     rubydex (0.4.4-x86_64-darwin)
     rubydex (0.4.4-x86_64-linux)
     securerandom (0.4.1)
-    skylight (7.1.0)
+    skylight (7.2.0)
       activesupport (>= 7.2.0)
     sorbet-runtime (0.6.13743)
     sprockets (4.4.1)
