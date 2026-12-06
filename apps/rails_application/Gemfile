@@ -6,6 +6,9 @@ gem "rails", "~> 8.1.0"
 gem "pg", "~> 1.5"
 gem "puma"
 gem "psych"
+gem "net-http", require: false
+gem "resolv", require: false
+gem "ipaddr", require: false
 gem "bootsnap", ">= 1.9.2", require: false
 gem "honeybadger"
 gem "skylight"
