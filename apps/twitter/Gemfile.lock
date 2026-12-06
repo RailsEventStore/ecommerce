@@ -379,7 +379,7 @@ GEM
       activesupport (>= 6.0)
       ruby_event_store (>= 2.0.0, < 4.0.0)
     securerandom (0.4.1)
-    solid_cable (4.0.0)
+    solid_cable (4.0.2)
       actioncable (>= 7.2)
       activejob (>= 7.2)
       activerecord (>= 7.2)
@@ -388,7 +388,7 @@ GEM
       activejob (>= 7.2)
       activerecord (>= 7.2)
       railties (>= 7.2)
-    solid_queue (1.4.0)
+    solid_queue (1.7.2)
       activejob (>= 7.1)
       activerecord (>= 7.1)
       concurrent-ruby (>= 1.3.1)
@@ -480,7 +480,7 @@ DEPENDENCIES
   rubocop-rails-omakase
   ruby-vips (~> 2.3)
   ruby_event_store-process_manager (~> 0.2.0)
-  solid_cable
+  solid_cable (~> 4.0.2)
   solid_cache
   solid_queue
   stimulus-rails
