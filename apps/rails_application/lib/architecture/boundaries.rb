@@ -35,7 +35,7 @@ module Architecture
       @boundaries.each_with_object({}) do |boundary, result|
         declared = Set.new
         files_for(boundary.paths).each do |file|
-          collect_declarations(Prism.parse_file(file).value, [], declared)
+          collect_declarations(Prism.parse_file(file).value, nil, declared)
         end
         result[boundary.name] = declared
       end
@@ -46,9 +46,9 @@ module Architecture
 
       case node
       when Prism::ModuleNode, Prism::ClassNode
-        new_nesting = nesting + node.constant_path.full_name_parts
-        declared << new_nesting.join("::")
-        collect_declarations(node.body, new_nesting, declared)
+        name = [nesting, node.constant_path.full_name].compact.join("::")
+        declared << name
+        collect_declarations(node.body, name, declared)
       else
         node.compact_child_nodes.each { |c| collect_declarations(c, nesting, declared) }
       end
