@@ -23,6 +23,10 @@ gem "tempfile", require: false
 gem "tmpdir", require: false
 gem "digest", require: false
 gem "zlib", require: false
+gem "open3", require: false
+gem "shellwords", require: false
+gem "time", require: false
+gem "timeout", require: false
 gem "rake"
 
 gem "infra", path: "../../infra"

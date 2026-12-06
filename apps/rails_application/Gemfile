@@ -17,6 +17,9 @@ gem "tmpdir", require: false
 gem "digest", require: false
 gem "strscan", require: false
 gem "zlib", require: false
+gem "open3", require: false
+gem "shellwords", require: false
+gem "time", require: false
 gem "bootsnap", ">= 1.9.2", require: false
 gem "honeybadger"
 gem "skylight"

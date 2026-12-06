@@ -18,6 +18,9 @@ gem "tmpdir", require: false
 gem "digest", require: false
 gem "strscan", require: false
 gem "zlib", require: false
+gem "open3", require: false
+gem "shellwords", require: false
+gem "time", require: false
 
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"

@@ -329,6 +329,7 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
+    open3 (0.3.1)
     ostruct (0.6.3)
     parser (3.3.14.0)
       ast (~> 2.4.1)
@@ -425,6 +426,7 @@ GEM
     rubydex (0.4.4-x86_64-darwin)
     rubydex (0.4.4-x86_64-linux)
     securerandom (0.4.1)
+    shellwords (0.3.0)
     skylight (7.2.0)
       activesupport (>= 7.2.0)
     sorbet-runtime (0.6.13743)
@@ -452,6 +454,8 @@ GEM
     tailwindcss-ruby (4.3.4-x86_64-linux-musl)
     tempfile (0.3.2)
     thor (1.5.0)
+    time (0.5.0)
+      date
     timeout (0.6.1)
     tmpdir (0.3.2)
       fileutils
@@ -513,6 +517,7 @@ DEPENDENCIES
   minitest (~> 6.1)!
   mutant-minitest (= 0.17.1)!
   net-http
+  open3
   pg (~> 1.5)
   psych
   puma
@@ -524,12 +529,15 @@ DEPENDENCIES
   ruby_event_store-browser!
   ruby_event_store-cli
   ruby_event_store-process_manager!
+  shellwords
   skylight
   sprockets-rails
   stimulus-rails
   strscan
   tailwindcss-rails (~> 4.0)
   tempfile
+  time
+  timeout
   tmpdir
   turbo-rails
   tzinfo-data

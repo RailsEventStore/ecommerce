@@ -264,6 +264,7 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
+    open3 (0.3.1)
     ostruct (0.6.3)
     parallel (2.3.0)
     parser (3.3.14.0)
@@ -408,6 +409,7 @@ GEM
     rubydex (0.4.4-aarch64-linux)
     rubydex (0.4.4-x86_64-linux)
     securerandom (0.4.1)
+    shellwords (0.3.0)
     solid_cable (4.0.2)
       actioncable (>= 7.2)
       activejob (>= 7.2)
@@ -449,6 +451,8 @@ GEM
     thruster (0.1.28)
     thruster (0.1.28-aarch64-linux)
     thruster (0.1.28-x86_64-linux)
+    time (0.5.0)
+      date
     timeout (0.6.1)
     tmpdir (0.3.2)
       fileutils
@@ -508,6 +512,7 @@ DEPENDENCIES
   kamal
   mutant-minitest
   net-http
+  open3
   pg (~> 1.1)
   propshaft
   psych
@@ -518,6 +523,7 @@ DEPENDENCIES
   rubocop-rails-omakase
   ruby-vips (~> 2.3)
   ruby_event_store-process_manager (~> 0.2.0)
+  shellwords
   solid_cable (~> 4.0.2)
   solid_cache
   solid_queue
@@ -526,6 +532,7 @@ DEPENDENCIES
   tailwindcss-rails
   tempfile
   thruster
+  time
   tmpdir
   turbo-rails
   tzinfo-data

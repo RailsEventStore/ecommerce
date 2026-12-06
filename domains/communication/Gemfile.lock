@@ -125,6 +125,9 @@ GEM
     sorbet-runtime (0.6.13743)
     stringio (3.2.0)
     tempfile (0.3.2)
+    time (0.5.0)
+      date
+    timeout (0.6.1)
     tmpdir (0.3.2)
       fileutils
     tsort (0.2.0)
@@ -150,6 +153,8 @@ DEPENDENCIES
   mutant-minitest (= 0.17.1)!
   psych
   tempfile
+  time
+  timeout
   tmpdir
 
 BUNDLED WITH

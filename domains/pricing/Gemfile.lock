@@ -129,7 +129,10 @@ GEM
     stringio (3.2.0)
     strscan (3.1.8)
     tempfile (0.3.2)
+    time (0.5.0)
+      date
     timecop (0.9.11)
+    timeout (0.6.1)
     tmpdir (0.3.2)
       fileutils
     tsort (0.2.0)
@@ -159,7 +162,9 @@ DEPENDENCIES
   psych
   strscan
   tempfile
+  time
   timecop
+  timeout
   tmpdir
 
 BUNDLED WITH

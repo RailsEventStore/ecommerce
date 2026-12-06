@@ -211,6 +211,7 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
+    open3 (0.3.1)
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
@@ -309,6 +310,7 @@ GEM
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
+    shellwords (0.3.0)
     sqlite3 (2.10.2)
       mini_portile2 (~> 2.8.0)
     sqlite3 (2.10.2-aarch64-linux-gnu)
@@ -326,6 +328,8 @@ GEM
     strscan (3.1.8)
     tempfile (0.3.2)
     thor (1.5.0)
+    time (0.5.0)
+      date
     timeout (0.6.1)
     tmpdir (0.3.2)
       fileutils
@@ -381,16 +385,19 @@ DEPENDENCIES
   ipaddr
   minitest (~> 6.1)
   net-http
+  open3
   psych
   puma
   rails (~> 8.1.0)
   rails_event_store (~> 3.1)
   resolv
   selenium-webdriver
+  shellwords
   sqlite3 (~> 2.9, >= 2.9.6)
   stimulus-rails
   strscan
   tempfile
+  time
   tmpdir
   turbo-rails
   tzinfo-data
