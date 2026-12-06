@@ -21,7 +21,7 @@ jobs:
         env:
           CONFIRMATION: ${{ inputs.confirmation }}
         run: test "$CONFIRMATION" = "res-ecommerce-rails"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Heroku CLI
         shell: bash
         run: curl -fsS https://cli-assets.heroku.com/install.sh | sh

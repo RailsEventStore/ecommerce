@@ -24,7 +24,7 @@ jobs:
     env:
       WORKING_DIRECTORY: infra
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
@@ -55,7 +55,7 @@ jobs:
     env:
       WORKING_DIRECTORY: infra
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
