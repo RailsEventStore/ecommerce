@@ -19,6 +19,7 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
   libssl-dev \
   libyaml-dev \
   postgresql \
+  python3 \
   sqlite3 \
   zlib1g-dev
 
@@ -56,7 +57,7 @@ if ! pg_isready --quiet; then
   sudo pg_ctlcluster "$postgres_version" main start
 fi
 
-database_password="$(python3 - "$repo_root/apps/rails_application/.env.test" <<'PY'
+database_password="$(/usr/bin/python3 - "$repo_root/apps/rails_application/.env.test" <<'PY'
 import sys
 from pathlib import Path
 from urllib.parse import urlparse

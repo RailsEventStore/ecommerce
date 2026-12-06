@@ -1,5 +1,5 @@
 install:
-	@bin/setup
+	@bin/setup --skip-server
 
 dev:
 	@make -j 2 web css
