@@ -16,6 +16,11 @@ gem "dry-validation", "~> 1.11"
 gem "i18n", "~> 1.14"
 gem "puma", ">= 7.1"
 gem "psych"
+gem "delegate", require: false
+gem "etc", require: false
+gem "fileutils", require: false
+gem "tempfile", require: false
+gem "tmpdir", require: false
 gem "rake"
 
 gem "infra", path: "../../infra"

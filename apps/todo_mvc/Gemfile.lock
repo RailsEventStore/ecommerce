@@ -108,6 +108,7 @@ GEM
     debug (1.11.1)
       irb (~> 1.10)
       reline (>= 0.3.8)
+    delegate (0.7.0)
     diff-lcs (2.1.0)
     dotenv (3.2.0)
     drb (2.2.3)
@@ -138,6 +139,8 @@ GEM
     erubi (1.13.1)
     et-orbi (1.4.2)
       tzinfo
+    etc (1.5.0)
+    fileutils (1.8.1)
     fugit (1.14.0)
       et-orbi (~> 1.4)
       raabro (~> 1.4)
@@ -414,12 +417,15 @@ GEM
     tailwindcss-ruby (4.3.4-arm64-darwin)
     tailwindcss-ruby (4.3.4-x86_64-linux-gnu)
     tailwindcss-ruby (4.3.4-x86_64-linux-musl)
+    tempfile (0.3.2)
     thor (1.5.0)
     thruster (0.1.28)
     thruster (0.1.28-aarch64-linux)
     thruster (0.1.28-arm64-darwin)
     thruster (0.1.28-x86_64-linux)
     timeout (0.6.1)
+    tmpdir (0.3.2)
+      fileutils
     tsort (0.2.0)
     turbo-rails (2.0.23)
       actionpack (>= 7.1.0)
@@ -462,6 +468,9 @@ DEPENDENCIES
   bootsnap
   brakeman
   debug
+  delegate
+  etc
+  fileutils
   importmap-rails
   infra!
   ipaddr
@@ -482,7 +491,9 @@ DEPENDENCIES
   solid_queue
   stimulus-rails
   tailwindcss-rails
+  tempfile
   thruster
+  tmpdir
   turbo-rails
   tzinfo-data
   web-console

@@ -55,6 +55,7 @@ GEM
     csv (3.3.7)
     date (3.6.0)
     debug_inspector (1.2.0)
+    delegate (0.7.0)
     dotenv (3.2.0)
     drb (2.2.3)
     dry-auto_inject (1.2.2)
@@ -128,6 +129,7 @@ GEM
       zeitwerk (~> 2.6)
     erb (6.0.7)
     erubi (1.13.1)
+    etc (1.5.0)
     ffi (1.17.4)
     ffi (1.17.4-aarch64-linux-gnu)
     ffi (1.17.4-aarch64-linux-musl)
@@ -139,6 +141,7 @@ GEM
     ffi (1.17.4-x86_64-darwin)
     ffi (1.17.4-x86_64-linux-gnu)
     ffi (1.17.4-x86_64-linux-musl)
+    fileutils (1.8.1)
     formatador (1.2.3)
       reline
     guard (2.21.0)
@@ -363,9 +366,12 @@ GEM
     sqlite3 (2.10.2-x86_64-linux-musl)
     stringio (3.2.0)
     strscan (3.1.8)
+    tempfile (0.3.2)
     temple (0.10.7)
     thor (1.5.0)
     tilt (2.10.0)
+    tmpdir (0.3.2)
+      fileutils
     transproc (1.1.1)
     tsort (0.2.0)
     tzinfo (2.0.6)
@@ -391,10 +397,13 @@ PLATFORMS
 DEPENDENCIES
   activesupport
   capybara
+  delegate
   dotenv
   dry-operation (>= 1.0.1)
   dry-types (~> 1.7)
   dry-validation (~> 1.11)
+  etc
+  fileutils
   hanami (~> 3.0.0)
   hanami-action (~> 3.0.0)
   hanami-db (~> 3.0.0)
@@ -412,6 +421,8 @@ DEPENDENCIES
   rake
   ruby_event_store-sequel
   sqlite3
+  tempfile
+  tmpdir
 
 BUNDLED WITH
   4.1.1

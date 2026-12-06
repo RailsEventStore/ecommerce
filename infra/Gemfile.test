@@ -4,3 +4,7 @@ source "https://rubygems.org" do
 end
 
 gem "psych" unless dependencies.any? { |dependency| dependency.name == "psych" }
+
+%w[delegate etc fileutils tempfile tmpdir].each do |name|
+  gem name, require: false unless dependencies.any? { |dependency| dependency.name == name }
+end
