@@ -4,6 +4,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mise_version="2026.12.5"
 ruby_version="4.0.10"
+rubygems_version="4.1.1"
 npm_version="12.2.3"
 bundler_version="$(awk '/^BUNDLED WITH$/ { getline; print $1 }' "$repo_root/apps/rails_application/Gemfile.lock")"
 
@@ -49,6 +50,10 @@ echo "Installing Ruby $ruby_version"
 mise install "ruby@$ruby_version"
 mise use --global "ruby@$ruby_version"
 eval "$(mise env --shell bash)"
+if [[ "$(gem --version)" != "$rubygems_version" ]]; then
+  echo "Installing RubyGems $rubygems_version"
+  gem update --system "$rubygems_version" --no-document
+fi
 if ! gem list --installed bundler --version "$bundler_version" >/dev/null; then
   gem install bundler --version "$bundler_version" --no-document
 fi

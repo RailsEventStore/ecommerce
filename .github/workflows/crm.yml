@@ -15,6 +15,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
+          rubygems: 4.1.1
           bundler-cache: true
           working-directory: ${{ env.WORKING_DIRECTORY }}
       - run: make test
@@ -51,6 +52,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
+          rubygems: 4.1.1
           bundler-cache: true
           working-directory: apps/crm
       - run: make test
@@ -70,6 +72,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
+          rubygems: 4.1.1
           bundler-cache: true
           working-directory: ${{ env.WORKING_DIRECTORY }}
       - run: make mutate
@@ -106,6 +109,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
+          rubygems: 4.1.1
           bundler-cache: true
           working-directory: apps/crm
       - run: make mutate

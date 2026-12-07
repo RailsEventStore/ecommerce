@@ -20,6 +20,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
+          rubygems: 4.1.1
           bundler-cache: true
           working-directory: apps/insurance
       - name: Run tests
@@ -43,6 +44,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
+          rubygems: 4.1.1
           bundler-cache: true
           working-directory: apps/insurance
       - name: Run mutation tests
