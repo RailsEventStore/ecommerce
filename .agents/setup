@@ -4,6 +4,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mise_version="2026.12.4"
 ruby_version="4.0.10"
+npm_version="12.2.3"
 bundler_version="$(awk '/^BUNDLED WITH$/ { getline; print $1 }' "$repo_root/apps/rails_application/Gemfile.lock")"
 
 echo "Installing system dependencies"
@@ -56,6 +57,10 @@ node_version="$(mise latest "node@$(cat "$repo_root/.nvmrc")")"
 echo "Installing Node $node_version"
 mise use --global "node@$node_version"
 eval "$(mise env --shell bash)"
+if [[ "$(npm --version)" != "$npm_version" ]]; then
+  echo "Installing npm $npm_version"
+  npm install --global "npm@$npm_version"
+fi
 
 echo "Starting PostgreSQL"
 postgres_version="$(pg_lsclusters --no-header | awk 'NR == 1 { print $1 }')"
