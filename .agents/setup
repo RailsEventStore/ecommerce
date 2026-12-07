@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-mise_version="2026.12.4"
+mise_version="2026.12.5"
 ruby_version="4.0.10"
 npm_version="12.2.3"
 bundler_version="$(awk '/^BUNDLED WITH$/ { getline; print $1 }' "$repo_root/apps/rails_application/Gemfile.lock")"
