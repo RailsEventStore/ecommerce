@@ -10,7 +10,7 @@
     "generate": "eventcatalog generate"
   },
   "dependencies": {
-    "@eventcatalog/core": "5.22.2"
+    "@eventcatalog/core": "5.23.0"
   },
   "allowScripts": {
     "@parcel/watcher": false,
