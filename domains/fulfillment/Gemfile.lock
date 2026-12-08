@@ -99,7 +99,7 @@ GEM
     prettyprint (0.2.1)
     prism (2.1.0)
     prism (2.1.0-arm64-darwin)
-    psych (5.5.1)
+    psych (5.5.2)
       date
       stringio
     racc (1.8.1)

@@ -283,7 +283,7 @@ GEM
       coderay (~> 1.1)
       method_source (~> 1.0)
       reline (>= 0.6.0)
-    psych (5.5.1)
+    psych (5.5.2)
       date
       stringio
     public_suffix (7.1.0)
