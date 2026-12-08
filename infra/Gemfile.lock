@@ -54,7 +54,7 @@ GEM
     date (3.6.0)
     delegate (0.7.0)
     diff-lcs (2.1.0)
-    drb (2.2.3)
+    drb (2.3.0)
     dry-core (1.2.0)
       concurrent-ruby (~> 1.0)
       logger

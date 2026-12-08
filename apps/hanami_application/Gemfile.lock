@@ -58,7 +58,7 @@ GEM
     delegate (0.7.0)
     digest (3.3.0)
     dotenv (3.2.0)
-    drb (2.2.3)
+    drb (2.3.0)
     dry-auto_inject (1.2.2)
       dry-core (~> 1.1)
       zeitwerk (~> 2.6)
