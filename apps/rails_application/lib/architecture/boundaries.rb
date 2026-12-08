@@ -15,6 +15,7 @@ module Architecture
       @boundaries = boundaries
       @by_name = boundaries.each_with_object({}) { |b, h| h[b.name] = b }
       @declared = build_declaration_index
+      @parents = build_parent_index
     end
 
     def check
@@ -107,17 +108,15 @@ module Architecture
     end
 
     def matching_prefix(ref_top, nesting)
-      i = nesting.length
-      while i > 0
-        prefix = nesting[0, i]
-        return prefix if any_declared?((prefix + [ref_top]).join("::")) || @by_name.key?((prefix + [ref_top]).join("::"))
-        i -= 1
-      end
-      []
+      parent = @parents.fetch(ref_top.to_s, []).select { |p| nesting.take(p.length).map(&:to_s) == p }.max_by(&:length)
+      parent ? nesting.take(parent.length) : []
     end
 
-    def any_declared?(fqcn)
-      @declared.each_value.any? { |set| set.include?(fqcn) }
+    def build_parent_index
+      (@declared.each_value.flat_map(&:to_a) + @by_name.keys)
+        .map { |fqcn| fqcn.split("::") }
+        .group_by(&:last)
+        .transform_values { |names| names.map { |name| name[...-1] } }
     end
 
     def find_boundary_by_prefix(fqcn)
