@@ -28,8 +28,11 @@ jobs:
       - name: Install Heroku CLI
         shell: bash
         run: |
+          npm install --global npm@12.2.3
           npm install --global heroku@11.14.0
+          npm --version
           heroku --version
+          npm ls --global --all
       - name: Reset database and load seeds
         run: apps/rails_application/bin/reset_heroku_db.sh
         env:

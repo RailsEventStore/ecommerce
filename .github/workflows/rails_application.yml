@@ -116,8 +116,11 @@ jobs:
           node-version: 22.24.0
       - name: Install Heroku CLI
         run: |
+          npm install --global npm@12.2.3
           npm install --global heroku@11.14.0
+          npm --version
           heroku --version
+          npm ls --global --all
       - uses: actions/checkout@v7
       - uses: akhileshns/heroku-deploy@v3.15.15
         with:
