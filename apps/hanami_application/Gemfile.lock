@@ -201,7 +201,7 @@ GEM
       guard-puma (~> 0.8)
       hanami-cli (~> 3.0.0)
       zeitwerk (~> 2.6)
-    hanami-router (3.0.1)
+    hanami-router (3.0.2)
       csv (~> 3.3)
       mustermann (~> 3.1)
       rack (>= 2.2.16)
