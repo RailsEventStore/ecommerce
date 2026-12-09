@@ -40,6 +40,9 @@ jobs:
           rubygems: 4.1.2
           bundler-cache: true
           working-directory: apps/rails_application
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
       - name: Run tests
         run: make -C apps/rails_application test
         env:
