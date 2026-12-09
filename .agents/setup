@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-mise_version="2026.12.5"
+mise_version="2026.12.6"
 ruby_version="4.0.10"
 rubygems_version="4.1.2"
 npm_version="12.2.3"
