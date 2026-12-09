@@ -12,7 +12,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
-          rubygems: 4.1.1
+          rubygems: 4.1.2
           bundler-cache: true
           working-directory: domains/pricing
       - run: make -C domains/pricing test

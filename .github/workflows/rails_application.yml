@@ -11,7 +11,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
-          rubygems: 4.1.1
+          rubygems: 4.1.2
           bundler-cache: true
           working-directory: apps/rails_application
       - name: Check namespace boundaries
@@ -23,7 +23,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
-          rubygems: 4.1.1
+          rubygems: 4.1.2
           bundler-cache: true
           working-directory: apps/rails_application
       - name: Check component dependencies
@@ -39,7 +39,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
-          rubygems: 4.1.1
+          rubygems: 4.1.2
           bundler-cache: true
           working-directory: apps/rails_application
       - name: Precompile assets
@@ -64,7 +64,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
-          rubygems: 4.1.1
+          rubygems: 4.1.2
           bundler-cache: true
           working-directory: apps/rails_application
       - name: Run tests
@@ -88,7 +88,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby-4.0.10
-          rubygems: 4.1.1
+          rubygems: 4.1.2
           bundler-cache: true
           working-directory: apps/rails_application
       - name: Run mutant test runner
