@@ -22,9 +22,14 @@ jobs:
           CONFIRMATION: ${{ inputs.confirmation }}
         run: test "$CONFIRMATION" = "res-ecommerce-rails"
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.24.0
       - name: Install Heroku CLI
         shell: bash
-        run: curl -fsS https://cli-assets.heroku.com/install.sh | sh
+        run: |
+          npm install --global heroku@11.14.0
+          heroku --version
       - name: Reset database and load seeds
         run: apps/rails_application/bin/reset_heroku_db.sh
         env:
