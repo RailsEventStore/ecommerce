@@ -1,0 +1,3 @@
+[class~="group/code-block"] > [class~="group/input"]:has([role="alert"]):has(:focus-visible) {
+  min-height: 3.5rem;
+}
