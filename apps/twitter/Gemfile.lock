@@ -402,7 +402,7 @@ GEM
       ruby_event_store (>= 2.0.0, < 4.0.0)
     securerandom (0.4.1)
     shellwords (0.3.0)
-    solid_cable (4.0.2)
+    solid_cable (4.1.0)
       actioncable (>= 7.2)
       activejob (>= 7.2)
       activerecord (>= 7.2)
@@ -519,7 +519,7 @@ DEPENDENCIES
   ruby-vips (~> 2.3)
   ruby_event_store-process_manager (~> 0.2.0)
   shellwords
-  solid_cable (~> 4.0.2)
+  solid_cable (~> 4.1.0)
   solid_cache
   solid_queue
   stimulus-rails
