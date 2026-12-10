@@ -141,13 +141,14 @@ class CiWorkflowTest < ActiveSupport::TestCase
   end
 
   def commit_notification(message)
-    output, error, status = Open3.capture3(
+    Open3.capture3(
       commit_notification_step.fetch("env").transform_values { |value| substitute_expressions(value, message) },
       "node", "-e", action_slack_custom_script,
       stdin_data: substitute_expressions(commit_notification_step.dig("with", "custom_payload"), message)
-    )
-    assert(status.success?, error)
-    JSON.parse(output)
+    ).then do |output, error, status|
+      assert(status.success?, error)
+      JSON.parse(output)
+    end
   end
 
   def test_no_orphaned_deploy_job
