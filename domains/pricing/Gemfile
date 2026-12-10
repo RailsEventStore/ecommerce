@@ -7,4 +7,5 @@ group :test do
   gem "timecop"
   gem "digest", require: false
   gem "strscan", require: false
+  gem "ipaddr", require: false
 end

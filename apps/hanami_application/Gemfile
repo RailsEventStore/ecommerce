@@ -54,4 +54,7 @@ group :test do
   # Web integration
   gem "capybara"
   gem "rack-test"
+  gem "net-http", require: false
+  gem "resolv", require: false
+  gem "ipaddr", require: false
 end
