@@ -1,5 +1,6 @@
 require "test_helper"
 require "yaml"
+require "open3"
 
 class CiWorkflowTest < ActiveSupport::TestCase
   def workflow_file_path
@@ -71,6 +72,82 @@ class CiWorkflowTest < ActiveSupport::TestCase
 
   def reset_workflow_config
     YAML.load_file(Rails.root.join("../../.github/workflows/reset_rails_application_db.yml"))
+  end
+
+  def test_commit_notification_sends_commit_message_as_plain_text
+    [
+      "Fix checkout\n\nSecond line with \"double\" and 'single' quotes",
+      "Run `make test` before pushing",
+      "Literal ${globalThis.injected = 'dollar'} stays text",
+      "Paths C:\\temp\\new, \\n and /usr/local/",
+      "Break out ` + (globalThis.injected = 'backtick') + `"
+    ].each do |message|
+      assert_equal(
+        {
+          "attachment" => {
+            "author_name" => "res-bot",
+            "author_link" => "https://github.com/res-bot",
+            "author_icon" => "https://github.com/res-bot.png?size=32",
+            "text" => message,
+            "title_link" => "https://github.com/railseventstore/ecommerce/commit/0123abc",
+            "title" => "0123abc"
+          },
+          "injected" => nil
+        },
+        commit_notification(message)
+      )
+    end
+  end
+
+  def test_commit_notification_keeps_its_secret_condition_and_failure_tolerance
+    assert_equal("${{ secrets.COMMIT_WEBHOOK }}", commit_notification_step.dig("env", "SLACK_WEBHOOK_URL"))
+    assert_equal("always()", commit_notification_step["if"])
+    assert_equal(true, commit_notification_step["continue-on-error"])
+  end
+
+  def commit_notification_step
+    YAML.load_file(Rails.root.join("../../.github/workflows/_commit.yml"))
+      .dig("jobs", "commit", "steps")
+      .find { |step| step["uses"]&.start_with?("8398a7/action-slack@") }
+  end
+
+  def github_expressions(message)
+    {
+      "github.actor" => "res-bot",
+      "github.repository" => "railseventstore/ecommerce",
+      "github.sha" => "0123abc",
+      "github.event.head_commit.message" => message,
+      "secrets.COMMIT_WEBHOOK" => "https://hooks.invalid/dummy"
+    }
+  end
+
+  def substitute_expressions(text, message)
+    text.gsub(/\$\{\{\s*(.+?)\s*\}\}/) { github_expressions(message).fetch(Regexp.last_match(1)) }
+  end
+
+  def action_slack_custom_script
+    <<~JS
+      let payload = "";
+      process.stdin.on("data", (chunk) => { payload += chunk; });
+      process.stdin.on("end", () => {
+        function custom(payload) {
+          var template = eval(`template = ${payload}`);
+          return template;
+        }
+        const attachment = custom(payload).attachments[0];
+        process.stdout.write(JSON.stringify({ attachment, injected: globalThis.injected ?? null }));
+      });
+    JS
+  end
+
+  def commit_notification(message)
+    output, error, status = Open3.capture3(
+      commit_notification_step.fetch("env").transform_values { |value| substitute_expressions(value, message) },
+      "node", "-e", action_slack_custom_script,
+      stdin_data: substitute_expressions(commit_notification_step.dig("with", "custom_payload"), message)
+    )
+    assert(status.success?, error)
+    JSON.parse(output)
   end
 
   def test_no_orphaned_deploy_job

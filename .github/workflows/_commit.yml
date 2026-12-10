@@ -19,7 +19,7 @@ jobs:
                 author_name: `${{ github.actor }}`,
                 author_link: `https://github.com/${{ github.actor }}`,
                 author_icon: `https://github.com/${{ github.actor }}.png?size=32`,
-                text: `${{ github.event.head_commit.message }}`,
+                text: process.env.COMMIT_MESSAGE,
                 title_link: `https://github.com/${{ github.repository }}/commit/${{ github.sha }}`,
                 title: `${{ github.sha }}`,
 
@@ -27,5 +27,6 @@ jobs:
             }
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.COMMIT_WEBHOOK }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         if: always()
         continue-on-error: true
