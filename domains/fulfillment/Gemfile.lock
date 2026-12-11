@@ -97,8 +97,8 @@ GEM
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
-    prism (2.2.0)
-    prism (2.2.0-arm64-darwin)
+    prism (2.3.0)
+    prism (2.3.0-arm64-darwin)
     psych (5.5.3)
       date
       stringio
