@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           npm install --global npm@12.2.3
-          npm install --global heroku@11.14.0
+          npm install --global heroku@11.15.0
           npm --version
           heroku --version
           npm ls --global --all
