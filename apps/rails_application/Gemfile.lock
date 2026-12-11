@@ -204,7 +204,7 @@ GEM
       dry-inflector (~> 1.0)
       dry-logic (~> 1.4)
       zeitwerk (~> 2.6)
-    erb (6.0.7)
+    erb (6.1.0)
     erubi (1.13.1)
     etc (1.5.1)
     ffi (1.17.4)
