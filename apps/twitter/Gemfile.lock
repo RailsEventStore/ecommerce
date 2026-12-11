@@ -284,7 +284,7 @@ GEM
       actionpack (>= 7.0.0)
       activesupport (>= 7.0.0)
       rack
-    psych (5.5.2)
+    psych (5.5.3)
       date
       stringio
     puma (8.2.0)

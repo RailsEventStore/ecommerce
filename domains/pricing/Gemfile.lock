@@ -103,7 +103,7 @@ GEM
     prism (2.2.0-arm64-darwin)
     prism (2.2.0-x86_64-darwin)
     prism (2.2.0-x86_64-linux-gnu)
-    psych (5.5.2)
+    psych (5.5.3)
       date
       stringio
     racc (1.8.1)
