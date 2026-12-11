@@ -132,7 +132,7 @@ GEM
     tempfile (0.3.2)
     time (0.5.0)
       date
-    timecop (0.9.11)
+    timecop (0.9.12)
     timeout (0.6.1)
     tmpdir (0.3.2)
       fileutils
