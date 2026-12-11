@@ -116,7 +116,7 @@ GEM
       irb (~> 1.10)
       reline (>= 0.3.8)
     delegate (0.7.0)
-    digest (3.3.0)
+    digest (3.3.1)
     drb (2.3.0)
     dry-core (1.2.0)
       concurrent-ruby (~> 1.0)

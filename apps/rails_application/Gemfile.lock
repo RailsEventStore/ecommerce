@@ -175,7 +175,7 @@ GEM
     date (3.7.0)
     delegate (0.7.0)
     diff-lcs (2.1.0)
-    digest (3.3.0)
+    digest (3.3.1)
     dotenv (3.2.0)
     dotenv-rails (3.2.0)
       dotenv (= 3.2.0)
