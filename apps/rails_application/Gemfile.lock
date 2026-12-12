@@ -429,7 +429,7 @@ GEM
     shellwords (0.3.0)
     skylight (7.2.0)
       activesupport (>= 7.2.0)
-    sorbet-runtime (0.6.13755)
+    sorbet-runtime (0.6.13757)
     sprockets (4.4.1)
       concurrent-ruby (~> 1.1)
       logger
