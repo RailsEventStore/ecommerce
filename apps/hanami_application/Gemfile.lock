@@ -318,8 +318,8 @@ GEM
       rbs (>= 4.0.0)
       tsort
     regexp_parser (2.13.4)
-    reline (0.7.0)
-      io-console (~> 0.5)
+    reline (0.8.0)
+      io-console (~> 0.9)
     resolv (0.8.2)
     rom (5.4.3)
       rom-changeset (~> 5.4)
