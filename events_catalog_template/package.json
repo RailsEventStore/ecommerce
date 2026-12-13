@@ -16,5 +16,10 @@
     "@parcel/watcher": false,
     "@scarf/scarf": false,
     "vue-demi": false
+  },
+  "overrides": {
+    "@scalar/api-client": {
+      "set-cookie-parser": "4.1.0"
+    }
   }
 }
