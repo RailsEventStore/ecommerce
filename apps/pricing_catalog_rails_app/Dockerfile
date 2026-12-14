@@ -19,7 +19,7 @@ FROM base as build
 
 # Install packages needed to build gems
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y build-essential git pkg-config
+    apt-get install --no-install-recommends -y build-essential git libssl-dev libyaml-dev pkg-config zlib1g-dev
 
 # Install application gems
 COPY Gemfile Gemfile.lock ./
