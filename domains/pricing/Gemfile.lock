@@ -93,6 +93,7 @@ GEM
       mutant (= 0.17.1)
       mutex_m (~> 0.2)
     mutex_m (0.3.0)
+    openssl (4.1.0)
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
@@ -161,6 +162,7 @@ DEPENDENCIES
   ipaddr
   minitest (~> 6.1)!
   mutant-minitest (= 0.17.1)!
+  openssl
   psych
   strscan
   tempfile

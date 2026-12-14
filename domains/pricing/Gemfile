@@ -6,6 +6,7 @@ gem "infra", path: "../../infra"
 group :test do
   gem "timecop"
   gem "digest", require: false
+  gem "openssl", require: false
   gem "strscan", require: false
   gem "ipaddr", require: false
 end

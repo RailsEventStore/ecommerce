@@ -273,6 +273,7 @@ GEM
       nenv (~> 0.1)
       shellany (~> 0.0)
     open3 (0.3.1)
+    openssl (4.1.0)
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
@@ -433,6 +434,7 @@ DEPENDENCIES
   minitest
   net-http
   open3
+  openssl
   psych
   puma (>= 7.1)
   rack-test

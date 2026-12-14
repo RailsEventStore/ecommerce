@@ -245,6 +245,7 @@ GEM
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
     open3 (0.3.1)
+    openssl (4.1.0)
     ostruct (0.6.3)
     parallel (2.3.0)
     parser (3.3.14.0)
@@ -487,6 +488,7 @@ DEPENDENCIES
   mutant-minitest
   net-http
   open3
+  openssl
   pg (~> 1.1)
   propshaft
   psych

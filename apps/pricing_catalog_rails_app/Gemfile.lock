@@ -212,6 +212,7 @@ GEM
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
     open3 (0.3.1)
+    openssl (4.1.0)
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
@@ -386,6 +387,7 @@ DEPENDENCIES
   minitest (~> 6.1)
   net-http
   open3
+  openssl
   psych
   puma
   rails (~> 8.1.0)
