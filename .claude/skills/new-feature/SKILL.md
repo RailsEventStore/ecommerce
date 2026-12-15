@@ -1,6 +1,6 @@
 ---
 name: new-feature
-description: Plan a new feature end-to-end — impact analysis across all layers, start-from-the-middle slicing into deployable steps, then delegating to /domain, /process-manager, /read-model, /controller skills
+description: Plans a new feature end to end, analyzes its impact across layers and slices it into deployable steps starting from the middle.
 ---
 
 # New Feature
@@ -11,7 +11,7 @@ Use this skill when asked to add a new user-facing feature. It ensures you think
 
 ## What this skill does
 
-This skill is a **planning and coordination** step. It does NOT contain implementation details — those live in `/domain`, `/process-manager`, `/read-model`, and `/controller`. This skill ensures you:
+This skill coordinates the work. Use the implementation skills in step 5 for each affected layer.
 
 1. Identify everything that needs to change
 2. Slice the work start-from-the-middle into releasable steps
@@ -65,6 +65,7 @@ List every change needed:
 - **Read models:** which read models need new event handlers (list each one)
 - **Controller:** which actions change, new routes
 - **Views:** which templates change
+- **In-place or live updates:** use `/hotwire` to choose how each page updates, who sees the change and how to test it in the browser
 
 Present this plan to the user before proceeding.
 
@@ -121,6 +122,7 @@ Use the existing skills:
 - `/process-manager` — for event-to-command coordination, state reconstruction, process tests, and subscriptions
 - `/read-model` — for read model event handlers and configuration
 - `/controller` — for controller actions, routes, views
+- `/hotwire` for Turbo responses, scoped broadcasts, Stimulus and browser checks
 
 ### 6. Verify each affected read model and process individually
 

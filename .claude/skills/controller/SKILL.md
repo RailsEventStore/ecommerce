@@ -22,6 +22,7 @@ Before writing any code, clarify:
 - Which **domain commands** the controller dispatches (must already exist)
 - What **actions** are needed (index, show, new, create, edit, update, destroy, custom)
 - Whether it lives in a **namespace** (e.g. `admin/`, `client/`)
+- For in-place forms or live updates, use `/hotwire` to choose the response and test the interaction.
 
 ### 2. Write integration tests first (TDD)
 
@@ -151,7 +152,7 @@ end
 - Always use facade methods: `ReadModel.all`, `ReadModel.find_by_uid(id)`
 - Never access ActiveRecord models directly
 
-**Redirects:**
+**Full-page HTML redirects:**
 - After successful writes: `redirect_to path, notice: "..."`
 - After errors: `redirect_to path, alert: "..."`
 

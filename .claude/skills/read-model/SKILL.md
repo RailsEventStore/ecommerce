@@ -22,6 +22,7 @@ Before writing any code, clarify:
 - Which **domain events** it will subscribe to (e.g. `Catalog::ProductAdded`, `Ordering::OrderPlaced`)
 - What **data** needs to be stored and queried
 - What **facade methods** the rest of the app needs — only add facade methods that are actually used by controllers/views, not speculative ones
+- If open pages need live updates, use `/hotwire` to identify the event that establishes the audience and test the scoped broadcast.
 
 ### 2. Write tests first (TDD)
 
