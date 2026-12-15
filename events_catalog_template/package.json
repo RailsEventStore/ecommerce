@@ -16,5 +16,13 @@
     "@parcel/watcher": false,
     "@scarf/scarf": false,
     "vue-demi": false
+  },
+  "overrides": {
+    "@eventcatalog/core": {
+      "semver": "7.8.6"
+    },
+    "@eventcatalog/sdk": {
+      "semver": "7.8.6"
+    }
   }
 }
