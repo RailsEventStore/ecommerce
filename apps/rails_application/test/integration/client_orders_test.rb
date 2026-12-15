@@ -60,16 +60,21 @@ class ClientOrdersTest < InMemoryRESIntegrationTestCase
   end
 
   def test_switching_stores_revokes_access_to_the_basket
-    login(register_customer)
+    owner = register_customer
+    login(owner)
     product_id = register_product("Book", 39, 10)
     order_id = create_client_order
     assert_select("turbo-cable-stream-source[signed-stream-name]", count: 1)
     as_client_add_item_to_basket_for_order(product_id, order_id)
 
     post(switch_store_path, params: { store_id: register_store("Other store") })
+    get(edit_client_order_path(order_id))
+    assert_redirected_to(clients_path)
+    login(register_customer("Other customer"))
     assert_inaccessible_order(order_id, product_id)
 
     post(switch_store_path, params: { store_id: @store_id })
+    login(owner)
     get(edit_client_order_path(order_id))
     assert_select("#client_orders_#{product_id}_product_quantity", "1")
     assert_select("turbo-cable-stream-source[signed-stream-name]", count: 1)
@@ -107,12 +112,13 @@ class ClientOrdersTest < InMemoryRESIntegrationTestCase
   end
 
   def test_basket_only_offers_and_accepts_products_from_its_store
-    login(register_customer)
+    owner = register_customer
     register_product("Book", 39, 10)
     post(switch_store_path, params: { store_id: register_store("Other store") })
     product_id = register_product("Course", 29, 10)
     post(switch_store_path, params: { store_id: @store_id })
 
+    login(owner)
     order_id = create_client_order
     assert_select("td", "Book")
     assert_select("td", text: "Course", count: 0)
@@ -131,15 +137,16 @@ class ClientOrdersTest < InMemoryRESIntegrationTestCase
     login(customer_id)
     order_and_pay(customer_id, register_product("Book", 39, 10))
     post(switch_store_path, params: { store_id: register_store("Other store") })
-    visit_client_orders
+    other_customer_id = register_customer("Other customer")
+    login(other_customer_id)
     assert_select("p", "No orders to display.")
-    order_and_pay(customer_id, register_product("Course", 29, 10))
+    order_and_pay(other_customer_id, register_product("Course", 29, 10))
     visit_client_orders
     assert_select("td", text: "Paid", count: 1)
     assert_orders_summary("$29.00")
 
     post(switch_store_path, params: { store_id: @store_id })
-    visit_client_orders
+    login(customer_id)
     assert_orders_summary("$39.00")
     visit_customer_page(customer_id)
     assert_select("td", text: "Paid", count: 1)

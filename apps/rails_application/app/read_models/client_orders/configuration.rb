@@ -64,7 +64,7 @@ module ClientOrders
     self.table_name = "client_order_products"
   end
 
-  private_constant :Order, :OrderLine, :Product
+  private_constant :Client, :Order, :OrderLine, :Product
 
   class TimePromotion < ApplicationRecord
     self.table_name = "client_orders_time_promotions"

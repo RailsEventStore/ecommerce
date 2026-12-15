@@ -121,6 +121,16 @@ class CustomersTest < InMemoryRESIntegrationTestCase
     assert_select "td", "New Name"
   end
 
+  def test_admin_cannot_create_an_account_for_a_customer_in_another_store
+    customer_id = register_customer("Other store customer")
+    post(switch_store_path, params: { store_id: register_store("Store 2") })
+
+    get(new_customer_account_path(customer_id))
+    assert_response(:not_found)
+    post(customer_account_path(customer_id), params: { login: "other@example.com", password: SecureRandom.hex(16) })
+    assert_response(:not_found)
+  end
+
   def test_admin_can_create_account_for_customer
     customer_id = register_customer("BigCorp Ltd")
 

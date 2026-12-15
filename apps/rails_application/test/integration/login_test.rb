@@ -4,7 +4,61 @@ class LoginTest < InMemoryRESIntegrationTestCase
 
   def setup
     super
-    register_store("Store 1")
+    @store_id = register_store("Store 1")
+  end
+
+  def test_only_clients_from_the_selected_store_can_log_in
+    client_id = register_customer("First store client")
+    password = SecureRandom.hex(16)
+    set_password(client_id, password)
+    post(switch_store_path, params: { store_id: register_store("Store 2") })
+    get(clients_path)
+    assert_select("p", "No customers in this store.")
+    assert_select("button", text: "Login", count: 0)
+
+    local_id = register_customer("Local client")
+    get(clients_path)
+    assert_select("select#client option", count: 1)
+    assert_select("select#client option[value=?]", local_id, "Local client")
+
+    ["", password].each do |submitted_password|
+      post(login_path, params: { client_id: client_id, password: submitted_password })
+      assert_response(:not_found)
+      get(client_orders_path)
+      assert_redirected_to(clients_path)
+    end
+
+    login(local_id)
+    assert_select("h1", "Local client")
+  end
+
+  def test_switching_back_does_not_restore_a_previous_session
+    login(register_customer)
+    post(switch_store_path, params: { store_id: @store_id })
+    get(client_orders_path)
+    assert_response(:success)
+    post(switch_store_path, params: { store_id: register_store("Store 2") })
+    post(switch_store_path, params: { store_id: @store_id })
+    get(client_orders_path)
+    assert_redirected_to(clients_path)
+  end
+
+  def test_store_cookie_change_invalidates_the_session_without_the_switch_action
+    other_store = register_store("Store 2")
+    login(register_customer)
+    cookies[:current_store_id] = other_store
+    get(new_client_order_path)
+    assert_redirected_to(clients_path)
+    cookies[:current_store_id] = @store_id
+    get(clients_path)
+    assert_select("button", "Login")
+  end
+
+  def test_entering_a_password_without_an_account_does_not_log_in
+    post(login_path, params: { client_id: register_customer, password: SecureRandom.hex(16) })
+    assert_redirected_to(clients_path)
+    follow_redirect!
+    assert_select("#alert", "Incorrect password")
   end
 
   def test_login
@@ -45,38 +99,20 @@ class LoginTest < InMemoryRESIntegrationTestCase
 
     get "/client_orders"
 
-    assert_redirected_to("/logout")
+    assert_redirected_to(clients_path)
   end
 
-  def test_not_existing_customer_session_should_log_out_and_redirect_to_login
+  def test_unknown_customer_cannot_log_in
     post "/login", params: { client_id: "not-existing-customer" }
-    follow_redirect!
-    follow_redirect!
-    follow_redirect!
-
-    assert_equal("/clients", path)
+    assert_response(:not_found)
+    get(client_orders_path)
+    assert_redirected_to(clients_path)
   end
 
   private
 
   def set_password(customer_id, password)
-    account_id = SecureRandom.uuid
-    password_hash = Digest::SHA256.hexdigest(password)
-
-    run_command(Authentication::RegisterAccount.new(account_id))
-    run_command(
-      Authentication::ConnectAccountToClient.new(
-        account_id,
-        customer_id
-      )
-    )
-    run_command(
-      Authentication::SetPasswordHash.new(
-        account_id,
-        password_hash
-      )
-    )
-
-    customer_id
+    post(customer_account_path(customer_id), params: { login: "customer@example.com", password: password })
+    assert_redirected_to(customers_path)
   end
 end

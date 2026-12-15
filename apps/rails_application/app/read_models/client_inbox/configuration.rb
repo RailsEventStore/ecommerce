@@ -1,24 +1,36 @@
 module ClientInbox
-  class NotAuthorized < StandardError; end
-
-  class Message < ApplicationRecord
-    self.table_name = 'client_inbox_messages'
+  class Recipient < ApplicationRecord
+    self.table_name = "client_inbox_recipients"
   end
 
-  def self.authorize(client_id, message_id)
-    raise NotAuthorized unless Message.exists?(client_uid: client_id, id: message_id)
+  class Message < ApplicationRecord
+    self.table_name = "client_inbox_messages"
+  end
+
+  private_constant :Recipient, :Message
+
+  def self.messages_for_client(client_id, store_id)
+    Message.where(client_uid: Recipient.where(id: client_id, store_id: store_id))
   end
 
   class Configuration
     def call(event_store)
+      event_store.subscribe(RegisterRecipient.new, to: [Stores::CustomerRegistered])
       event_store.subscribe(CreateMessage.new, to: [Communication::MessageSent])
       event_store.subscribe(ReadMessage.new, to: [Communication::MessageRead])
     end
   end
 
+  class RegisterRecipient
+    def call(event)
+      Recipient.create!(id: event.data.fetch(:customer_id), store_id: event.data.fetch(:store_id))
+    end
+  end
+
   class CreateMessage
     def call(event)
-      Message.create(
+      Message.create!(
+        id: event.data.fetch(:message_id),
         client_uid: event.data.fetch(:receiver_id),
         title: event.data.fetch(:message)
       )
@@ -27,7 +39,7 @@ module ClientInbox
 
   class ReadMessage
     def call(event)
-      Message.find_by(id: event.data.fetch(:message_id)).update(read: true)
+      Message.find(event.data.fetch(:message_id)).update!(read: true)
     end
   end
 end

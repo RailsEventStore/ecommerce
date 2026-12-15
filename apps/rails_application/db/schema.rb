@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -50,6 +50,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "client_authentication_clients", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "name"
+    t.uuid "store_id"
+    t.index ["store_id"], name: "index_client_authentication_clients_on_store_id"
+  end
+
   create_table "client_inbox_messages", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "client_uid", null: false
     t.datetime "created_at", null: false
@@ -57,6 +63,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.string "title", null: false
     t.datetime "updated_at", null: false
     t.index ["client_uid"], name: "index_client_inbox_messages_on_client_uid"
+  end
+
+  create_table "client_inbox_recipients", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "store_id", null: false
   end
 
   create_table "client_order_lines", force: :cascade do |t|

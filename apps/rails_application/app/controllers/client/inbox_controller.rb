@@ -2,15 +2,19 @@ module Client
   class InboxController < BaseController
 
     def index
-      render html: ClientInbox::Rendering::InboxList.build(view_context, current_client_id), layout: true
+      render html: ClientInbox::Rendering::InboxList.build(view_context, messages), layout: true
     end
 
     def mark_as_read
-      ClientInbox.authorize(current_client_id, params[:message_id])
-      command_bus.call(Communication::ReadMessage.new(params[:message_id]))
+      message = messages.find(params.expect(:message_id))
+      command_bus.call(Communication::ReadMessage.new(message.id))
       redirect_to client_inbox_path
-    rescue ClientInbox::NotAuthorized
-      head :not_found
+    end
+
+    private
+
+    def messages
+      ClientInbox.messages_for_client(current_client_id, current_store_id)
     end
   end
 end
