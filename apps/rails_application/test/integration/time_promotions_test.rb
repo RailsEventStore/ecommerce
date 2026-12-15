@@ -2,6 +2,18 @@
 require "test_helper"
 
 class TimePromotionsTest < InMemoryRESIntegrationTestCase
+  def test_subscribes_only_to_the_selected_store
+    register_store("Bookstore")
+    post(switch_store_path, params: { store_id: register_store("Courses") })
+
+    get(time_promotions_path)
+
+    assert_select("turbo-cable-stream-source", count: 1) do |sources|
+      assert_equal("time_promotions:#{cookies[:current_store_id]}", Turbo::StreamsChannel.verified_stream_name(sources.first["signed-stream-name"]))
+    end
+    assert_select("tbody#time_promotions_table")
+  end
+
   def test_happy_path
     cookies[:timezone] = "Europe/Warsaw"
     register_store("Test Store")

@@ -1,4 +1,4 @@
-<%= turbo_stream_from "time_promotions" %>
+<%= turbo_stream_from "time_promotions", current_store_id %>
 <% content_for(:header) do %>
   Time Promotions
 <% end %>
@@ -9,7 +9,7 @@
   <% end %>
 <% end %>
 
-<table id="time_promotions_table" class="w-full">
+<table class="w-full">
   <thead>
   <tr>
     <th class="text-left py-2">Label</th>
@@ -19,14 +19,9 @@
   </tr>
   </thead>
 
-  <tbody>
-  <% @time_promotions.each do |time_promotion| %>
-    <tr class="border-t">
-      <td class="py-2"><%= time_promotion.label %></td>
-      <td class="py-2"><%= time_promotion.discount %></td>
-      <td class="py-2"><%= time_promotion.start_time.strftime("%Y-%m-%d %H:%M") %></td>
-      <td class="py-2"><%= time_promotion.end_time.strftime("%Y-%m-%d %H:%M") %></td>
-    </tr>
-  <% end %>
+  <tbody id="time_promotions_table" class="[&_tr]:border-t [&_td]:py-2">
+    <% @time_promotions.each do |time_promotion| %>
+      <%= TimePromotions::Rendering::Row.call(time_promotion) %>
+    <% end %>
   </tbody>
 </table>
