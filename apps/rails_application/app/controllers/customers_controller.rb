@@ -32,9 +32,9 @@ class CustomersController < ApplicationController
 
   def show
     @customer = Customers.find_customer_in_store(params[:id], current_store_id)
-    @customer_orders = ClientOrders::Order.where(client_uid: params[:id])
-                                          .order(created_at: :desc)
-                                          .page(params[:page]).per(10)
+    @customer_orders = ClientOrders.orders_for_client(@customer.id, current_store_id)
+                                   .order(created_at: :desc)
+                                   .page(params[:page]).per(10)
   end
 
   private

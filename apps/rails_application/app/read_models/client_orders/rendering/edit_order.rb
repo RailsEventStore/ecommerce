@@ -5,15 +5,13 @@ module ClientOrders
       include ActionView::Helpers::FormTagHelper
       include ActionView::Helpers::UrlHelper
 
-      def self.build(view_context, order_id, store_id)
-        order = ClientOrders::Order.find_or_initialize_by(order_uid: order_id) do |order|
-          order.total_value = 0
-          order.discounted_value = 0
-        end
-        order_lines = ClientOrders::OrderLine.where(order_uid: order_id)
-        products = ClientOrders::Product.all
-        time_promotions = ClientOrders.current_time_promotions_for_store(store_id)
-        new(Arbre::Context.new(nil, view_context)).build(order, order_lines, products, time_promotions)
+      def self.build(view_context, order)
+        new(Arbre::Context.new(nil, view_context)).build(
+          order,
+          order.order_lines,
+          ClientOrders.products_for_store(order.store_id),
+          ClientOrders.current_time_promotions_for_store(order.store_id)
+        )
       end
 
       def build(order, order_lines, products, time_promotions, attributes = {})
@@ -51,7 +49,7 @@ module ClientOrders
 
       def products_rows(order, products, order_lines)
         tbody do
-          text_node turbo_stream_from "client_orders_#{order.order_uid}"
+          text_node turbo_stream_from order.stream_name
           products.each do |product|
             product_row(order, product, order_lines)
           end

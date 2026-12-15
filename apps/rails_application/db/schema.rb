@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_05_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -72,6 +72,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_05_120000) do
     t.string "name"
     t.decimal "price", precision: 8, scale: 2
     t.uuid "uid", null: false
+    t.uuid "store_id"
+    t.index ["store_id", "uid"], name: "index_client_order_products_on_store_id_and_uid"
   end
 
   create_table "client_orders", force: :cascade do |t|
@@ -89,6 +91,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_05_120000) do
     t.decimal "total_value", precision: 8, scale: 2
     t.datetime "updated_at", null: false
     t.jsonb "discounted_line_values", default: {}, null: false
+    t.uuid "store_id"
+    t.index ["store_id", "client_uid"], name: "index_client_orders_on_store_id_and_client_uid"
   end
 
   create_table "client_orders_time_promotions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -102,7 +106,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_05_120000) do
   create_table "clients", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
-    t.decimal "paid_orders_summary", precision: 8, scale: 2, default: "0.0"
     t.uuid "uid"
     t.datetime "updated_at", null: false
   end
@@ -135,6 +138,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_05_120000) do
     t.decimal "discounted_value", precision: 8, scale: 2
     t.uuid "order_uid", null: false
     t.datetime "updated_at", null: false
+    t.uuid "store_id"
     t.index ["order_uid"], name: "index_customers_orders_on_order_uid", unique: true
   end
 

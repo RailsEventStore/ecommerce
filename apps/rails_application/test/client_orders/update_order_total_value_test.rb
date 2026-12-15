@@ -6,11 +6,9 @@ module ClientOrders
     cover "ClientOrders*"
 
     def configure(event_store, _command_bus)
-      event_store.subscribe(OrderHandlers::DraftOrder.new, to: [Pricing::OfferDrafted])
-      event_store.subscribe(
-        OrderHandlers::UpdateOrderTotalValue.new,
-        to: [Processes::TotalOrderValueUpdated]
-      )
+      ClientOrders::Configuration.new.call(event_store)
+      @store_id = SecureRandom.uuid
+      @customer_id = SecureRandom.uuid
     end
 
     def test_order_created_has_draft_state
@@ -30,8 +28,9 @@ module ClientOrders
       draft_order(order_id)
       event_store.publish(Processes::TotalOrderValueUpdated.new(data: { order_id: order_id, discounted_amount: 0, total_amount: 10, items: [] }))
 
+      assert_no_broadcasts("client_orders_#{order_id}")
       assert_broadcast_on(
-        "client_orders_#{order_id}",
+        stream(order_id),
         turbo_stream_action_tag(
           action: "update",
           target: "client_orders_#{order_id}_total_value",
@@ -40,7 +39,7 @@ module ClientOrders
         )
       )
       assert_broadcast_on(
-        "client_orders_#{order_id}",
+        stream(order_id),
         turbo_stream_action_tag(
           action: "update",
           target: "client_orders_#{order_id}_discounted_value",
@@ -48,6 +47,23 @@ module ClientOrders
           template: "$0.00"
         )
       )
+    end
+
+    def test_no_broadcast_until_store_and_customer_are_assigned
+      order_id = SecureRandom.uuid
+      event_store.publish(Pricing::OfferDrafted.new(data: { order_id: order_id }))
+      event_store.publish(Stores::OfferRegistered.new(data: { order_id: order_id, store_id: @store_id }))
+      assert_no_broadcasts("client_orders_#{@store_id}__#{order_id}") do
+        event_store.publish(total_order_value_updated(order_id, SecureRandom.uuid, 10))
+      end
+
+      order_id = SecureRandom.uuid
+      customer_registered(@customer_id)
+      event_store.publish(Pricing::OfferDrafted.new(data: { order_id: order_id }))
+      event_store.publish(Crm::CustomerAssignedToOrder.new(data: { order_id: order_id, customer_id: @customer_id }))
+      assert_no_broadcasts("client_orders__#{@customer_id}_#{order_id}") do
+        event_store.publish(total_order_value_updated(order_id, SecureRandom.uuid, 10))
+      end
     end
 
     def test_projects_and_removes_free_product_saving
@@ -88,7 +104,7 @@ module ClientOrders
         items: []
       }))
       assert_broadcast_on(
-        "client_orders_#{order_id}",
+        stream(order_id),
         turbo_stream_action_tag(
           action: "update",
           target: "client_orders_#{order_id}_free_product_saving_row",
@@ -116,10 +132,10 @@ module ClientOrders
       assert_equal(22.10.to_d, ClientOrders.find_order(order_id).discounted_line_value(other_product_id))
       assert_equal(110, ClientOrders.find_order(order_id).value_before_discounts)
       assert_equal(36.79.to_d, ClientOrders.find_order(order_id).savings)
-      assert_broadcast_on("client_orders_#{order_id}", turbo_stream_action_tag(
+      assert_broadcast_on(stream(order_id), turbo_stream_action_tag(
         action: "update", target: "client_orders_#{product_id}_discounted_value", template: "$51.11", order_id: order_id
       ))
-      assert_broadcast_on("client_orders_#{order_id}", turbo_stream_action_tag(
+      assert_broadcast_on(stream(order_id), turbo_stream_action_tag(
         action: "update", target: "client_orders_#{order_id}_savings", template: "$36.79", order_id: order_id
       ))
 
@@ -131,7 +147,7 @@ module ClientOrders
       assert_nil(ClientOrders.find_order(order_id).discounted_line_value(product_id))
       assert_equal(27, ClientOrders.find_order(order_id).discounted_line_value(other_product_id))
       assert_equal(3, ClientOrders.find_order(order_id).savings)
-      assert_broadcast_on("client_orders_#{order_id}", turbo_stream_action_tag(
+      assert_broadcast_on(stream(order_id), turbo_stream_action_tag(
         action: "update", target: "client_orders_#{product_id}_discounted_value", template: "—", order_id: order_id
       ))
     end
@@ -171,7 +187,14 @@ module ClientOrders
     private
 
     def draft_order(order_id)
+      customer_registered(@customer_id)
       event_store.publish(Pricing::OfferDrafted.new(data: { order_id: order_id }))
+      event_store.publish(Stores::OfferRegistered.new(data: { order_id: order_id, store_id: @store_id }))
+      event_store.publish(Crm::CustomerAssignedToOrder.new(data: { order_id: order_id, customer_id: @customer_id }))
+    end
+
+    def stream(order_id)
+      "client_orders_#{@store_id}_#{@customer_id}_#{order_id}"
     end
 
     def total_order_value_updated(order_id, free_product_id, free_product_saving)
@@ -187,7 +210,7 @@ module ClientOrders
 
     def assert_free_product_saving_broadcast(order_id, saving)
       assert_broadcast_on(
-        "client_orders_#{order_id}",
+        stream(order_id),
         turbo_stream_action_tag(
           action: "update",
           target: "client_orders_#{order_id}_free_product_saving_row",

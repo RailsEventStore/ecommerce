@@ -1,5 +1,6 @@
 class OrdersController < ApplicationController
   before_action :verify_order_ownership, except: [:index, :new, :expire]
+  before_action :load_product, only: [:add_item, :remove_item]
 
   def index
     @orders = Orders.paginated_orders(params[:page], current_store_id)
@@ -58,16 +59,15 @@ class OrdersController < ApplicationController
       redirect_to edit_order_path(params[:id]),
                   alert: "Product not available in requested quantity!" and return
     end
-    price = Products.find_product(params[:product_id]).price
     ActiveRecord::Base.transaction do
-      command_bus.(Pricing::AddPriceItem.new(params[:id], params[:product_id], price))
+      command_bus.(Pricing::AddPriceItem.new(params[:id], @product.id, @product.price))
     end
     head :ok
   end
 
   def remove_item
     ActiveRecord::Base.transaction do
-      command_bus.(Pricing::RemovePriceItem.new(params[:id], params[:product_id]))
+      command_bus.(Pricing::RemovePriceItem.new(params[:id], @product.id))
     end
     head :ok
   end
@@ -120,6 +120,10 @@ class OrdersController < ApplicationController
 
   def verify_order_ownership
     verify_order_in_store(params[:id])
+  end
+
+  def load_product
+    @product = Products.products_for_store(current_store_id).find(params.expect(:product_id))
   end
 
   def authorize_payment(order_id)

@@ -6,7 +6,7 @@ class ThreePlusOneFreeTest < InMemoryRESIntegrationTestCase
   def setup
     super
     Rails.configuration.payment_gateway.call.reset
-    register_store("Store 1")
+    @store_id = register_store("Store 1")
     add_available_vat_rate(10)
   end
 
@@ -78,7 +78,7 @@ class ThreePlusOneFreeTest < InMemoryRESIntegrationTestCase
       follow_redirect!
       order_id = request.path.split("/")[2]
       prefix = scope == "orders" ? "orders_order" : "client_orders"
-      stream = "#{prefix}_#{order_id}"
+      stream = scope == "orders" ? "orders_order_#{order_id}" : "client_orders_#{@store_id}_#{customer_id}_#{order_id}"
       3.times { post "/#{scope}/#{order_id}/add_item?product_id=#{product_id}" }
 
       added = capture_broadcasts(stream) { post "/#{scope}/#{order_id}/add_item?product_id=#{product_id}" }

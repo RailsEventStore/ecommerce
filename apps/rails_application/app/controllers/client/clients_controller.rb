@@ -13,7 +13,7 @@ module Client
 
     def login
       password = params[:password]
-      client_id = params[:client_id]
+      client_id = params.expect(:client_id)
       if password.present?
         if not correct_password?(client_id, password)
           flash[:alert] = "Incorrect password"

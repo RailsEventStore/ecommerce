@@ -6,6 +6,12 @@ module ClientOrders
       end
     end
 
+    class AssignStoreToProduct
+      def call(event)
+        Product.find_by!(uid: event.data.fetch(:product_id)).update!(store_id: event.data.fetch(:store_id))
+      end
+    end
+
     class ChangeProductName
       def call(event)
         Product.find_or_create_by(uid: event.data.fetch(:product_id)).update(

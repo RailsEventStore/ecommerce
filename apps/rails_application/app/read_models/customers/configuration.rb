@@ -25,6 +25,7 @@ module Customers
       event_store.subscribe(AssignStoreToCustomer.new, to: [Stores::CustomerRegistered])
       event_store.subscribe(PromoteToVip.new, to: [Crm::CustomerPromotedToVip])
       event_store.subscribe(AssignCustomerToOrder.new, to: [Crm::CustomerAssignedToOrder])
+      event_store.subscribe(AssignStoreToOrder.new, to: [Stores::OfferRegistered])
       event_store.subscribe(UpdateOrderTotalValue.new, to: [Processes::TotalOrderValueUpdated])
       event_store.subscribe(UpdatePaidOrdersSummary.new, to: [Fulfillment::OrderConfirmed])
       event_store.subscribe(ConnectAccount.new, to: [Authentication::AccountConnectedToClient])

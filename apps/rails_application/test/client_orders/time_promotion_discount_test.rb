@@ -20,7 +20,7 @@ module ClientOrders
       set_time_promotion_discount(order_id, 10.5)
       update_order_total_value(order_id, 50, 39.5)
 
-      order = ClientOrders::Order.find_by(order_uid: order_id)
+      order = ClientOrders.find_order(order_id)
       assert_equal(50, order.total_value)
       assert_equal(39.5, order.discounted_value)
       assert_equal(10.5, order.time_promotion_discount["discount_value"])
@@ -45,7 +45,7 @@ module ClientOrders
       remove_time_promotion_discount(order_id)
       update_order_total_value(order_id, 50, 45)
 
-      order = ClientOrders::Order.find_by(order_uid: order_id)
+      order = ClientOrders.find_order(order_id)
       assert_equal(50, order.total_value)
       assert_equal(45, order.discounted_value)
       assert_equal(10, order.percentage_discount)

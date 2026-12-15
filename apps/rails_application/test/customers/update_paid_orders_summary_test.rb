@@ -37,6 +37,21 @@ module Customers
       assert_equal(5.to_d, Customer.find(customer_id).paid_orders_summary)
     end
 
+    def test_paid_orders_in_another_store_do_not_increase_the_customer_summary
+      customer_id = SecureRandom.uuid
+      store_id = SecureRandom.uuid
+      register_customer(customer_id)
+      event_store.publish(Stores::CustomerRegistered.new(data: { customer_id: customer_id, store_id: store_id }))
+      [store_id, SecureRandom.uuid].each do |order_store_id|
+        order_id = SecureRandom.uuid
+        event_store.publish(Pricing::OfferDrafted.new(data: { order_id: order_id }))
+        event_store.publish(Stores::OfferRegistered.new(data: { order_id: order_id, store_id: order_store_id }))
+        confirm_order(customer_id, order_id, SecureRandom.uuid, 7)
+      end
+
+      assert_equal(7.to_d, Customers.find_customer_in_store(customer_id, store_id).paid_orders_summary)
+    end
+
     private
 
     def register_customer(customer_id)

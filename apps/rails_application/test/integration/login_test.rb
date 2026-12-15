@@ -33,6 +33,11 @@ class LoginTest < InMemoryRESIntegrationTestCase
     assert_equal("/clients", path)
   end
 
+  def test_login_cannot_select_multiple_clients
+    post(login_path, params: { client_id: [register_customer("First"), register_customer("Second")] })
+    assert_response(:bad_request)
+  end
+
   def test_forged_cookie_does_not_grant_access
     customer_id = register_customer("Victim")
 

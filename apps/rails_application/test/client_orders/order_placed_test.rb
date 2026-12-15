@@ -11,7 +11,7 @@ module ClientOrders
     def test_order_placed
       customer_id = SecureRandom.uuid
       order_id = SecureRandom.uuid
-      product_id = SecureRandom.uuid
+      @store_id = SecureRandom.uuid
       order_number = Fulfillment::FakeNumberGenerator::FAKE_NUMBER
 
       event_store.publish(Crm::CustomerRegistered.new(
@@ -21,6 +21,8 @@ module ClientOrders
         }
       ))
 
+      event_store.publish(Pricing::OfferDrafted.new(data: { order_id: order_id }))
+      event_store.publish(Stores::OfferRegistered.new(data: { order_id: order_id, store_id: @store_id }))
       event_store.publish(
         Crm::CustomerAssignedToOrder.new(
           data: {
@@ -78,7 +80,7 @@ module ClientOrders
 
     def assert_clickable_order_number(customer_id, order_id, order_number)
       view_context = OrdersController.new.view_context
-      orders_list = ClientOrders::Rendering::OrdersList.build(view_context, customer_id)
+      orders_list = ClientOrders::Rendering::OrdersList.build(view_context, customer_id, @store_id)
       links_to_orders = Nokogiri::HTML(orders_list).xpath('//table').xpath(".//a")
       assert_equal(1, links_to_orders.size)
       assert_equal("/client_orders/#{order_id}", links_to_orders.first.attributes["href"].value)

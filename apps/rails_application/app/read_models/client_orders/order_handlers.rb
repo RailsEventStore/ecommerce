@@ -6,6 +6,12 @@ module ClientOrders
       end
     end
 
+    class AssignStoreToOrder
+      def call(event)
+        Order.find_by!(order_uid: event.data.fetch(:order_id)).update!(store_id: event.data.fetch(:store_id))
+      end
+    end
+
     class ConfirmOrder
       def call(event)
         order = Order.find_by(order_uid: event.data.fetch(:order_id))
@@ -65,11 +71,8 @@ module ClientOrders
       private
 
       def broadcast_update(order, target_id, target, content)
-        Turbo::StreamsChannel.broadcast_update_to(
-          "client_orders_#{order.order_uid}",
-          target: "client_orders_#{target_id}_#{target}",
-          attributes: { "data-discounts-order" => order.order_uid, "data-discounts-version" => order.discounts_version },
-          html: content)
+        order.broadcast_update(target_id, target, content,
+          "data-discounts-order" => order.order_uid, "data-discounts-version" => order.discounts_version)
       end
 
       def number_to_currency(number)
@@ -78,14 +81,6 @@ module ClientOrders
 
       def free_product_saving_row(order)
         Rendering::FreeProductSaving.call(order.free_product_saving) if order.free_product_id
-      end
-    end
-
-    class UpdatePaidOrdersSummary
-      def call(event)
-        order = Order.find_by(order_uid: event.data.fetch(:order_id))
-        client = Client.where(uid: order.client_uid).first
-        client.update(paid_orders_summary: client.paid_orders_summary + order.discounted_value)
       end
     end
 

@@ -10,10 +10,15 @@ module ClientOrders
 
     def test_reflects_change
       product_id = SecureRandom.uuid
+      other_product_id = SecureRandom.uuid
+      store_id = SecureRandom.uuid
 
       event_store.publish(ProductCatalog::ProductRegistered.new(data: { product_id: product_id }))
+      event_store.publish(ProductCatalog::ProductRegistered.new(data: { product_id: other_product_id }))
+      event_store.publish(Stores::ProductRegistered.new(data: { product_id: product_id, store_id: store_id }))
+      event_store.publish(Stores::ProductRegistered.new(data: { product_id: other_product_id, store_id: SecureRandom.uuid }))
 
-      assert_equal(product_id, Product.find_by_uid(product_id).uid)
+      assert_equal([product_id], ClientOrders.products_for_store(store_id).map(&:uid))
     end
 
     private

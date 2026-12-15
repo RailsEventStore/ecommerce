@@ -1,8 +1,10 @@
 module Client
   class OrdersController < BaseController
+    before_action :verify_order_ownership, except: [:index, :new]
+    before_action :load_product, only: [:add_item, :remove_item]
 
     def index
-      render html: ClientOrders::Rendering::OrdersList.build(view_context, current_client_id), layout: true
+      render html: ClientOrders::Rendering::OrdersList.build(view_context, current_client_id, current_store_id), layout: true
     end
 
     def new
@@ -10,60 +12,44 @@ module Client
       ActiveRecord::Base.transaction do
         command_bus.(Pricing::DraftOffer.new(order_id))
         command_bus.(Stores::RegisterOffer.new(current_store_id, order_id))
+        command_bus.(Crm::AssignCustomerToOrder.new(current_client_id, order_id))
       end
       redirect_to edit_client_order_path(order_id)
     end
 
     def create
-      respond_to_submission(::Orders::SubmitService.new(params[:order_id], current_client_id).call)
+      respond_to_submission(::Orders::SubmitService.new(@order.order_uid, current_client_id).call)
     end
 
     def show
-      render html: ClientOrders::Rendering::ShowOrder.build(view_context, params[:id]), layout: true
+      render html: ClientOrders::Rendering::ShowOrder.build(view_context, @order), layout: true
     end
 
     def edit
-      order_id = params[:id]
-      render html: ClientOrders::Rendering::EditOrder.build(
-        view_context,
-        order_id,
-        current_store_id
-      ), layout: true
+      render html: ClientOrders::Rendering::EditOrder.build(view_context, @order), layout: true
     end
 
     def add_item
-      read_model = ClientOrders::OrderLine.where(order_uid: params[:id], product_id: params[:product_id]).first
-      unless Availability.approximately_available?(params[:product_id], (read_model&.product_quantity || 0) + 1)
+      order_line = @order.order_lines.find_by(product_id: @product.uid)
+      unless Availability.approximately_available?(@product.uid, (order_line&.product_quantity || 0) + 1)
         redirect_to edit_client_order_path(params[:id]),
                     alert: "Product not available in requested quantity!" and return
       end
-      price = PublicOffer.find_product(params[:product_id]).price
       ActiveRecord::Base.transaction do
-        command_bus.(
-          Pricing::AddPriceItem.new(
-            params[:id],
-            params[:product_id],
-            price
-          )
-        )
+        command_bus.(Pricing::AddPriceItem.new(@order.order_uid, @product.uid, @product.price))
       end
     end
 
     def remove_item
       ActiveRecord::Base.transaction do
-        command_bus.(
-          Pricing::RemovePriceItem.new(
-            params[:id],
-            params[:product_id]
-          )
-        )
+        command_bus.(Pricing::RemovePriceItem.new(@order.order_uid, @product.uid))
       end
     end
 
     def use_coupon
       coupon = Coupons.find_by_code_for_store(params[:coupon_code], current_store_id)
       ActiveRecord::Base.transaction do
-        command_bus.(use_coupon_cmd(params[:id], coupon.uid, coupon.discount))
+        command_bus.(use_coupon_cmd(@order.order_uid, coupon.uid, coupon.discount))
       end
       flash[:notice] = "Coupon applied!"
       redirect_to edit_client_order_path(params[:id])
@@ -76,6 +62,16 @@ module Client
     end
 
     private
+
+    def verify_order_ownership
+      order_id = action_name == "create" ? params.expect(:order_id) : params[:id]
+      @order = ClientOrders.orders_for_client(current_client_id, current_store_id).find_by(order_uid: order_id)
+      not_found unless @order
+    end
+
+    def load_product
+      @product = ClientOrders.products_for_store(@order.store_id).find_by!(uid: params.expect(:product_id))
+    end
 
     def respond_to_submission(result)
       case result

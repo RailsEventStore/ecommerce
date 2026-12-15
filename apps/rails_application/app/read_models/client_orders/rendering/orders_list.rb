@@ -3,10 +3,10 @@ module ClientOrders
     class OrdersList < Arbre::Component
       include Rails.application.routes.url_helpers
 
-      def self.build(view_context, client_id)
+      def self.build(view_context, client_id, store_id)
         new(Arbre::Context.new(nil, view_context)).build(
           Client.find_by(uid: client_id),
-          Order.where(client_uid: client_id)
+          ClientOrders.orders_for_client(client_id, store_id)
         )
       end
 
@@ -15,7 +15,7 @@ module ClientOrders
 
         div class: "max-w-6xl mx-auto py-6 sm:px-6 lg:px-8" do
           client_name_header(client)
-          orders_table(client, client_orders)
+          orders_table(client_orders)
           new_order_button
         end
 
@@ -29,17 +29,14 @@ module ClientOrders
         end
       end
 
-      def orders_table(client, client_orders)
+      def orders_table(client_orders)
         return no_orders_message if client_orders.empty?
-        orders_table_content(client, client_orders)
-      end
 
-      def orders_table_content(client, client_orders)
         table class: "w-full", id: "orders" do
           headers_row
           tbody do
             orders_rows(client_orders)
-            summary_row(client)
+            summary_row(client_orders.where(state: "Paid").sum(:discounted_value))
           end
         end
       end
@@ -50,13 +47,13 @@ module ClientOrders
         end
       end
 
-      def summary_row(client)
+      def summary_row(paid_orders_summary)
         tr class: "border-t font-bold" do
           td colspan: 2, class: "py-2" do
             para "Total paid orders"
           end
           td class: "py-2 text-right border-t" do
-            number_to_currency(client.paid_orders_summary)
+            number_to_currency(paid_orders_summary)
           end
         end
       end
@@ -65,7 +62,7 @@ module ClientOrders
         client_orders.each do |client_order|
           tr class: "border-t" do
             td class: "py-2" do
-              para(order_link_with_order_number(client_order) || 'Not submitted')
+              para(order_link(client_order))
             end
             td class: "py-2 text-left" do
               client_order.state
@@ -101,10 +98,10 @@ module ClientOrders
             class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-xs"))
       end
 
-      def order_link_with_order_number(order)
+      def order_link(order)
         link_to(
-          order.number,
-          client_order_path(order.order_uid),
+          order.number || "Not submitted",
+          order.state == "Draft" ? edit_client_order_path(order.order_uid) : client_order_path(order.order_uid),
           class: "text-blue-500 hover:text-blue-700"
         )
       end

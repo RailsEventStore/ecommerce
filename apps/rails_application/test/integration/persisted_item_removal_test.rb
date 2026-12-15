@@ -13,7 +13,8 @@ class PersistedItemRemovalTest < RealRESIntegrationTestCase
     @product_id = SecureRandom.uuid
     @previous_broadcaster = Rails.configuration.broadcaster
 
-    post "/admin/stores", params: { store_id: SecureRandom.uuid, name: "Test Store" }
+    @store_id = SecureRandom.uuid
+    post "/admin/stores", params: { store_id: @store_id, name: "Test Store" }
     post "/customers", params: { customer_id: @customer_id, name: "Customer" }
     post "/available_vat_rates", params: { code: "10", rate: 10 }
     post "/products", params: { product_id: @product_id, name: "Book", price: 37, vat_rate_code: "10" }
@@ -30,7 +31,7 @@ class PersistedItemRemovalTest < RealRESIntegrationTestCase
     post "/products/#{@product_id}/supplies", params: { quantity: 3 }
 
     %w[orders client_orders].each do |scope|
-      get "/#{scope}/new"
+      get "/client_orders/new"
       follow_redirect!
       @order_id = request.path.split("/")[2]
       assert_select("[id$='_submit_button']", count: 1)
@@ -105,7 +106,8 @@ class PersistedItemRemovalTest < RealRESIntegrationTestCase
   private
 
   def assert_submit_button_update(scope, action, count)
-    capture_broadcasts("#{scope == "orders" ? "orders_order" : "client_orders"}_#{@order_id}") do
+    stream = scope == "orders" ? "orders_order_#{@order_id}" : "client_orders_#{@store_id}_#{@customer_id}_#{@order_id}"
+    capture_broadcasts(stream) do
       post "/#{scope}/#{@order_id}/#{action}", params: { product_id: @product_id }
       assert_response(:success)
     end.map { |message| Nokogiri::HTML5.fragment(message).at_css("turbo-stream") }
@@ -124,7 +126,7 @@ class PersistedItemRemovalTest < RealRESIntegrationTestCase
   end
 
   def assert_removal_can_be_retried(orders_path, response_status)
-    get "#{orders_path}/new"
+    get "/client_orders/new"
     follow_redirect!
     @order_id = request.path.split("/")[2]
     post "#{orders_path}/#{@order_id}/add_item", params: { product_id: @product_id }

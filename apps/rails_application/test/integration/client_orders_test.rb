@@ -24,7 +24,7 @@ class ClientOrdersTest < InMemoryRESIntegrationTestCase
     assert_select("h1", "Arkency")
     assert_select("p", "No orders to display.")
 
-    order_id = create_order
+    order_id = create_client_order
     add_item_to_basket_for_order(async_remote_id, order_id)
     get "/client_orders/#{order_id}/edit"
     assert_match(
@@ -57,6 +57,93 @@ class ClientOrdersTest < InMemoryRESIntegrationTestCase
     follow_redirect!
     assert_select("button", "Login")
     assert_select("select#client option[value='#{arkency_id}']", "Arkency")
+  end
+
+  def test_switching_stores_revokes_access_to_the_basket
+    login(register_customer)
+    product_id = register_product("Book", 39, 10)
+    order_id = create_client_order
+    assert_select("turbo-cable-stream-source[signed-stream-name]", count: 1)
+    as_client_add_item_to_basket_for_order(product_id, order_id)
+
+    post(switch_store_path, params: { store_id: register_store("Other store") })
+    assert_inaccessible_order(order_id, product_id)
+
+    post(switch_store_path, params: { store_id: @store_id })
+    get(edit_client_order_path(order_id))
+    assert_select("#client_orders_#{product_id}_product_quantity", "1")
+    assert_select("turbo-cable-stream-source[signed-stream-name]", count: 1)
+  end
+
+  def test_another_client_cannot_read_or_change_a_basket_in_the_same_store
+    login(register_customer("Owner"))
+    product_id = register_product("Book", 39, 10)
+    order_id = create_client_order
+    as_client_add_item_to_basket_for_order(product_id, order_id)
+    visit_client_orders
+    assert_select("a[href=?]", edit_client_order_path(order_id), "Not submitted")
+    assert_orders_summary("$0.00")
+
+    login(register_customer("Other customer"))
+    assert_inaccessible_order(order_id, product_id)
+  end
+
+  def test_admin_draft_is_inaccessible_until_assigned_to_the_client
+    customer_id = register_customer
+    login(customer_id)
+    product_id = register_product("Book", 39, 10)
+    order_id = create_order
+    add_product_to_basket(order_id, product_id)
+    assert_inaccessible_order(order_id, product_id)
+
+    submit_order(customer_id, order_id)
+    get(client_order_path(order_id))
+    assert_response(:success)
+    assert_select("td", "Book")
+
+    login(register_customer("Other customer"))
+    get(client_order_path(order_id))
+    assert_response(:not_found)
+  end
+
+  def test_basket_only_offers_and_accepts_products_from_its_store
+    login(register_customer)
+    register_product("Book", 39, 10)
+    post(switch_store_path, params: { store_id: register_store("Other store") })
+    product_id = register_product("Course", 29, 10)
+    post(switch_store_path, params: { store_id: @store_id })
+
+    order_id = create_client_order
+    assert_select("td", "Book")
+    assert_select("td", text: "Course", count: 0)
+    post(add_item_client_order_path(order_id), params: { product_id: product_id })
+    assert_response(:not_found)
+    post(remove_item_client_order_path(order_id), params: { product_id: product_id })
+    assert_response(:not_found)
+    post(add_item_order_path(order_id), params: { product_id: product_id })
+    assert_response(:not_found)
+    post(remove_item_order_path(order_id), params: { product_id: product_id })
+    assert_response(:not_found)
+  end
+
+  def test_orders_and_paid_totals_are_per_store
+    customer_id = register_customer
+    login(customer_id)
+    order_and_pay(customer_id, register_product("Book", 39, 10))
+    post(switch_store_path, params: { store_id: register_store("Other store") })
+    visit_client_orders
+    assert_select("p", "No orders to display.")
+    order_and_pay(customer_id, register_product("Course", 29, 10))
+    visit_client_orders
+    assert_select("td", text: "Paid", count: 1)
+    assert_orders_summary("$29.00")
+
+    post(switch_store_path, params: { store_id: @store_id })
+    visit_client_orders
+    assert_orders_summary("$39.00")
+    visit_customer_page(customer_id)
+    assert_select("td", text: "Paid", count: 1)
+    assert_orders_summary("$39.00")
   end
 
   def test_creating_order_as_client
@@ -218,7 +305,7 @@ class ClientOrdersTest < InMemoryRESIntegrationTestCase
     visit_client_orders
 
     order_id = create_client_order
-    assert_no_changes -> { ClientOrders::Order.count } do
+    assert_no_changes -> { ClientOrders.orders_for_client(customer_id, @store_id).count } do
       as_client_submit_order_for_customer(order_id)
     end
 
@@ -334,6 +421,24 @@ class ClientOrdersTest < InMemoryRESIntegrationTestCase
   end
 
   private
+
+  def assert_inaccessible_order(order_id, product_id)
+    visit_client_orders
+    assert_select("p", "No orders to display.")
+    get(client_order_path(order_id))
+    assert_response(:not_found)
+    get(edit_client_order_path(order_id))
+    assert_response(:not_found)
+    assert_select("turbo-cable-stream-source", count: 0)
+    post(add_item_client_order_path(order_id), params: { product_id: product_id })
+    assert_response(:not_found)
+    post(remove_item_client_order_path(order_id), params: { product_id: product_id })
+    assert_response(:not_found)
+    post(use_coupon_client_order_path(order_id), params: { coupon_code: "ten" })
+    assert_response(:not_found)
+    post(client_orders_path, params: { id: create_client_order, order_id: order_id })
+    assert_response(:not_found)
+  end
 
   def assert_three_plus_one_reward(order_id, saving)
     get "/client_orders/#{order_id}/edit"
