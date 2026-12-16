@@ -7,6 +7,17 @@ def stream_metadata_aware_repository
   RubyEventStore::StreamMetadataAwareRepository.new(RubyEventStore::InMemoryRepository.new)
 end
 
+def scavenge
+  RubyEventStore::Scavenger::Runner.active_record(
+    serializer: JSON,
+    allow_in_process: true,
+    grace_period: 0,
+    force: true,
+    policy: :purge,
+    confirm: :i_understand_global_position_gaps
+  ).call(dry_run: false)
+end
+
 ActiveJob::Base.logger = Logger.new(nil)
 
 class InMemoryTestCase < ActiveSupport::TestCase
@@ -31,6 +42,16 @@ class InMemoryTestCase < ActiveSupport::TestCase
 
   def configure(event_store, command_bus)
     Configuration.new.call(event_store, command_bus)
+  end
+
+  def run_command(command)
+    Rails.configuration.command_bus.call(command)
+  end
+end
+
+class RealRESTestCase < ActiveSupport::TestCase
+  def event_store
+    Rails.configuration.event_store
   end
 
   def run_command(command)

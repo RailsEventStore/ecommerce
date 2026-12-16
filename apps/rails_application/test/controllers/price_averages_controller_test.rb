@@ -1,6 +1,6 @@
 require "test_helper"
 
-class PersistedPriceAveragesResetTest < RealRESIntegrationTestCase
+class PriceAveragesControllerTest < ActionDispatch::IntegrationTest
   def test_undo_reports_prices_the_scavenger_already_removed_and_keeps_the_newest
     product_id = SecureRandom.uuid
     post "/admin/stores", params: { store_id: SecureRandom.uuid, name: "Test Store" }
@@ -13,21 +13,7 @@ class PersistedPriceAveragesResetTest < RealRESIntegrationTestCase
     post "/products/#{product_id}/undo_price_averages_reset"
     follow_redirect!
 
-    assert_select "#notice", text: "Price averages were restored without 2 prices already removed for good"
-    assert_equal(1000, PriceAverageLast10.average_price(product_id))
-    assert_equal(1000, PriceAverageLast30Days.average_price(product_id))
-  end
-
-  private
-
-  def scavenge
-    RubyEventStore::Scavenger::Runner.active_record(
-      serializer: JSON,
-      allow_in_process: true,
-      grace_period: 0,
-      force: true,
-      policy: :purge,
-      confirm: :i_understand_global_position_gaps
-    ).call(dry_run: false)
+    assert_select("#notice", text: "Price averages were restored without 2 prices already removed for good")
+    assert_select("dt + dd", text: "$1,000.00", count: 3)
   end
 end
