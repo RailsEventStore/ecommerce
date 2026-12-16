@@ -103,6 +103,9 @@ processes:
   - name: Processes::ApplyTimePromotion
     path: app/processes/processes/apply_time_promotion.rb
 
+  - name: Processes::CloseFinishedOrder
+    path: app/processes/processes/close_finished_order.rb
+
   - name: Processes::ConfirmOrderOnPaymentCaptured
     path: app/processes/processes/confirm_order_on_payment_captured.rb
 
