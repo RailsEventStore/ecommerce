@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
   branch: stream-deletion-and-retention
   glob: aggregate_root/*.gemspec
   specs:
@@ -9,7 +9,7 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
   branch: stream-deletion-and-retention
   glob: contrib/ruby_event_store-process_manager/*.gemspec
   specs:
@@ -18,7 +18,7 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
   branch: stream-deletion-and-retention
   glob: contrib/ruby_event_store-scavenger/*.gemspec
   specs:
@@ -29,7 +29,7 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
   branch: stream-deletion-and-retention
   glob: rails_event_store/*.gemspec
   specs:
@@ -45,7 +45,7 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
   branch: stream-deletion-and-retention
   glob: ruby_event_store-active_record/*.gemspec
   specs:
@@ -55,7 +55,7 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
   branch: stream-deletion-and-retention
   glob: ruby_event_store-browser/*.gemspec
   specs:
@@ -65,7 +65,7 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
   branch: stream-deletion-and-retention
   glob: ruby_event_store/*.gemspec
   specs:
