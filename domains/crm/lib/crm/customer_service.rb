@@ -36,4 +36,16 @@ module Crm
     end
   end
 
+  class OnEraseCustomer
+    def initialize(event_store)
+      @repository = Infra::AggregateRootRepository.new(event_store)
+    end
+
+    def call(command)
+      @repository.with_aggregate(Customer, command.aggregate_id) do |customer|
+        customer.erase
+      end
+    end
+  end
+
 end
