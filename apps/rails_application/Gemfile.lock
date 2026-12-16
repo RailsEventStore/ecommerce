@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: ad17068f6e1d619e9680bc69c295520a7e2d1ed7
+  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
   branch: stream-deletion-and-retention
   glob: aggregate_root/*.gemspec
   specs:
@@ -9,7 +9,7 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: ad17068f6e1d619e9680bc69c295520a7e2d1ed7
+  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
   branch: stream-deletion-and-retention
   glob: contrib/ruby_event_store-process_manager/*.gemspec
   specs:
@@ -18,7 +18,18 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: ad17068f6e1d619e9680bc69c295520a7e2d1ed7
+  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
+  branch: stream-deletion-and-retention
+  glob: contrib/ruby_event_store-scavenger/*.gemspec
+  specs:
+    ruby_event_store-scavenger (0.1.0)
+      activerecord (>= 7.2)
+      ruby_event_store (>= 3.2.0)
+      ruby_event_store-active_record (>= 3.2.0)
+
+GIT
+  remote: https://github.com/RailsEventStore/rails_event_store.git
+  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
   branch: stream-deletion-and-retention
   glob: rails_event_store/*.gemspec
   specs:
@@ -34,7 +45,7 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: ad17068f6e1d619e9680bc69c295520a7e2d1ed7
+  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
   branch: stream-deletion-and-retention
   glob: ruby_event_store-active_record/*.gemspec
   specs:
@@ -44,7 +55,7 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: ad17068f6e1d619e9680bc69c295520a7e2d1ed7
+  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
   branch: stream-deletion-and-retention
   glob: ruby_event_store-browser/*.gemspec
   specs:
@@ -54,23 +65,12 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: ad17068f6e1d619e9680bc69c295520a7e2d1ed7
+  revision: 5f57fa2474c646f71930f0ab97e9264698bb194d
   branch: stream-deletion-and-retention
   glob: ruby_event_store/*.gemspec
   specs:
     ruby_event_store (3.3.0)
       concurrent-ruby (~> 1.0, >= 1.1.6)
-
-GIT
-  remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: ad17068f6e1d619e9680bc69c295520a7e2d1ed7
-  branch: stream-deletion-and-retention
-  glob: contrib/ruby_event_store-scavenger/*.gemspec
-  specs:
-    ruby_event_store-scavenger (0.1.0)
-      activerecord (>= 7.2)
-      ruby_event_store (>= 3.2.0)
-      ruby_event_store-active_record (>= 3.2.0)
 
 PATH
   remote: ../../infra
