@@ -30,12 +30,12 @@ gem "sprockets-rails"
 gem "turbo-rails"
 gem "stimulus-rails"
 gem "importmap-rails", "~> 2.0"
-gem "rails_event_store", github: "RailsEventStore/rails_event_store", branch: "master", glob: "rails_event_store/*.gemspec"
-gem "ruby_event_store", github: "RailsEventStore/rails_event_store", branch: "master", glob: "ruby_event_store/*.gemspec"
-gem "aggregate_root", github: "RailsEventStore/rails_event_store", branch: "master", glob: "aggregate_root/*.gemspec"
+gem "rails_event_store", github: "RailsEventStore/rails_event_store", branch: "stream-deletion-and-retention", glob: "rails_event_store/*.gemspec"
+gem "ruby_event_store", github: "RailsEventStore/rails_event_store", branch: "stream-deletion-and-retention", glob: "ruby_event_store/*.gemspec"
+gem "aggregate_root", github: "RailsEventStore/rails_event_store", branch: "stream-deletion-and-retention", glob: "aggregate_root/*.gemspec"
 gem "arkency-command_bus"
-gem "ruby_event_store-active_record", github: "RailsEventStore/rails_event_store", branch: "master", glob: "ruby_event_store-active_record/*.gemspec"
-gem "ruby_event_store-browser", github: "RailsEventStore/rails_event_store", branch: "master", glob: "ruby_event_store-browser/*.gemspec"
+gem "ruby_event_store-active_record", github: "RailsEventStore/rails_event_store", branch: "stream-deletion-and-retention", glob: "ruby_event_store-active_record/*.gemspec"
+gem "ruby_event_store-browser", github: "RailsEventStore/rails_event_store", branch: "stream-deletion-and-retention", glob: "ruby_event_store-browser/*.gemspec"
 gem 'arbre'
 
 group :development do
@@ -56,7 +56,7 @@ group :test do
 end
 
 gem "infra", path: "../../infra"
-gem "ruby_event_store-process_manager", github: "RailsEventStore/rails_event_store", branch: "master", glob: "contrib/ruby_event_store-process_manager/*.gemspec"
+gem "ruby_event_store-process_manager", github: "RailsEventStore/rails_event_store", branch: "stream-deletion-and-retention", glob: "contrib/ruby_event_store-process_manager/*.gemspec"
 
 gem "tzinfo-data"
 
