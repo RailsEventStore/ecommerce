@@ -36,6 +36,8 @@ matcher:
     - PurgoMalumClient*
     - TimePromotions*
     - Architecture*
+    - PriceAverageLast10*
+    - PriceAverageLast30Days*
   ignore:
     - Architecture::Boundaries#matching_prefix
     - Architecture::Boundaries#first_matching_boundary
@@ -89,4 +91,6 @@ matcher:
     - Processes::TotalOrderValue#fetch_id
     - Processes::InvoiceGeneration#fetch_id
     - Deals::Configuration#call
+    - PriceAverageLast10::Configuration#call
+    - PriceAverageLast30Days::Configuration#call
     - Deals::Rendering::DealsBoard*

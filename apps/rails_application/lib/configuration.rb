@@ -22,6 +22,8 @@ class Configuration
     enable_vat_rates_read_model(event_store)
     enable_admin_read_model(event_store)
     enable_deals_read_model(event_store)
+    enable_price_average_last_10_read_model(event_store)
+    enable_price_average_last_30_days_read_model(event_store)
     configure_processes(event_store, command_bus)
 
     Ecommerce::Configuration.new(
@@ -103,6 +105,14 @@ class Configuration
 
   def enable_deals_read_model(event_store)
     Deals::Configuration.new.call(event_store)
+  end
+
+  def enable_price_average_last_10_read_model(event_store)
+    PriceAverageLast10::Configuration.new.call(event_store)
+  end
+
+  def enable_price_average_last_30_days_read_model(event_store)
+    PriceAverageLast30Days::Configuration.new.call(event_store)
   end
 
   def configure_processes(event_store, command_bus)

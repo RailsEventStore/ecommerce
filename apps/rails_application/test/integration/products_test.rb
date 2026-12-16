@@ -67,6 +67,30 @@ class ProductsTest < InMemoryRESIntegrationTestCase
                  )
   end
 
+  def test_product_page_shows_average_prices
+    register_store("Store 1")
+    add_available_vat_rate(10, "10S")
+    product_id = SecureRandom.uuid
+
+    post "/products",
+         params: {
+           "authenticity_token" => "[FILTERED]",
+           "product_id" => product_id,
+           "name" => "product name",
+           :price => "20",
+           "vat_rate_code" => "10S"
+         }
+    patch "/products/#{product_id}",
+          params: {
+            "authenticity_token" => "[FILTERED]",
+            "product_id" => product_id,
+            :price => "30"
+          }
+    get "/products/#{product_id}"
+
+    assert_select "dt + dd", text: "$25.00", count: 2
+  end
+
   def test_does_not_crash_when_setting_products_price_to_0
     register_store("Store 1")
     register_customer("Arkency")

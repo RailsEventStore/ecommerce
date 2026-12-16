@@ -21,6 +21,10 @@
   <dd class="mb-2"><%= @product.name %></dd>
   <dt class="font-bold">Price</dt>
   <dd class="mb-2"><%= number_to_currency @product.price %></dd>
+  <dt class="font-bold">Average of the last 10 prices</dt>
+  <dd class="mb-2"><%= number_to_currency @average_price_last_10 %></dd>
+  <dt class="font-bold">Average price over the last 30 days</dt>
+  <dd class="mb-2"><%= number_to_currency @average_price_last_30_days %></dd>
   <dt class="font-bold">VAT rate</dt>
   <dd class="mb-2"><%= @product.vat_rate_code %></dd>
   <dt class="font-bold">Stock Level</dt>

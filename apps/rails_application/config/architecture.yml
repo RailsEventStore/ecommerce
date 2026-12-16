@@ -33,6 +33,12 @@ read_models:
   - name: Orders
     path: app/read_models/orders
 
+  - name: PriceAverageLast10
+    path: app/read_models/price_average_last_10
+
+  - name: PriceAverageLast30Days
+    path: app/read_models/price_average_last_30_days
+
   - name: Products
     path: app/read_models/products
 

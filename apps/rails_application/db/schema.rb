@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_192119) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_200000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -317,6 +317,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_192119) do
     t.string "label"
     t.datetime "start_time"
     t.uuid "store_id"
+  end
+
+  create_table "price_averages_last_10", force: :cascade do |t|
+    t.uuid "product_id", null: false
+    t.decimal "average", precision: 12, scale: 4, null: false
+    t.index ["product_id"], name: "index_price_averages_last_10_on_product_id", unique: true
+  end
+
+  create_table "price_averages_last_30_days", force: :cascade do |t|
+    t.uuid "product_id", null: false
+    t.decimal "average", precision: 12, scale: 4, null: false
+    t.index ["product_id"], name: "index_price_averages_last_30_days_on_product_id", unique: true
   end
 
   create_table "products", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
