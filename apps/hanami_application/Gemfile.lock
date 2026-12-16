@@ -375,7 +375,7 @@ GEM
     sqlite3 (2.10.2-x86_64-darwin)
     sqlite3 (2.10.2-x86_64-linux-gnu)
     sqlite3 (2.10.2-x86_64-linux-musl)
-    stringio (3.2.1)
+    stringio (3.2.2)
     strscan (3.2.0)
     tempfile (0.3.2)
     temple (0.10.7)
