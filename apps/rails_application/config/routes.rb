@@ -35,6 +35,8 @@ Rails.application.routes.draw do
     resources :supplies, only: [:new, :create]
     member do
       post :add_future_price, to: "product/future_price#add_future_price", as: "add_future_price"
+      post :reset_price_averages, to: "product/price_averages#reset", as: "reset_price_averages"
+      post :undo_price_averages_reset, to: "product/price_averages#undo_reset", as: "undo_price_averages_reset"
     end
   end
 

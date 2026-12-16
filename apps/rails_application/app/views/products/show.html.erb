@@ -14,6 +14,14 @@
   <%= primary_action_button do %>
     <%= link_to 'Edit Product', edit_product_path(@product.id) %>
   <% end %>
+
+  <%= primary_button_to(reset_price_averages_product_path(@product.id)) do %>
+    Reset price averages
+  <% end %>
+
+  <%= primary_button_to(undo_price_averages_reset_product_path(@product.id)) do %>
+    Undo reset
+  <% end %>
 <% end %>
 
 <dl class="mb-8">

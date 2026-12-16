@@ -37,6 +37,39 @@ module PriceAverageLast10
       assert_equal(1, event_store.read.stream("$$#{stream_name}").count)
     end
 
+    def test_reset_hides_every_price
+      set_price(product_id, 1000)
+      set_price(other_product_id, 100)
+
+      PriceAverageLast10.reset(event_store, product_id)
+
+      assert_nil(PriceAverageLast10.average_price(product_id))
+      assert_equal(100, PriceAverageLast10.average_price(other_product_id))
+      assert_equal([], event_store.read.stream(stream_name).to_a)
+    end
+
+    def test_prices_after_reset_start_a_new_average
+      set_price(product_id, 1000)
+      PriceAverageLast10.reset(event_store, product_id)
+
+      set_price(product_id, 10)
+      set_price(product_id, 20)
+
+      assert_equal(BigDecimal("15"), PriceAverageLast10.average_price(product_id))
+    end
+
+    def test_undo_reset_brings_back_every_price
+      set_price(product_id, 10)
+      set_price(product_id, 20)
+      PriceAverageLast10.reset(event_store, product_id)
+      set_price(product_id, 60)
+
+      missing = PriceAverageLast10.undo_reset(event_store, product_id)
+
+      assert_equal(0, missing)
+      assert_equal(30, PriceAverageLast10.average_price(product_id))
+    end
+
     private
 
     def event_store

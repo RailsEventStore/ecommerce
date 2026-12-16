@@ -91,6 +91,26 @@ class ProductsTest < InMemoryRESIntegrationTestCase
     assert_select "dt + dd", text: "$25.00", count: 2
   end
 
+  def test_reset_price_averages_can_be_undone
+    register_store("Store 1")
+    add_available_vat_rate(10, "10S")
+    product_id = register_product("product name", 20, "10S")
+    update_price(product_id, 1000)
+
+    post "/products/#{product_id}/reset_price_averages"
+    follow_redirect!
+
+    assert_select "#notice", text: "Price averages were reset"
+    assert_select "dt + dd", text: "$510.00", count: 0
+
+    update_price(product_id, 30)
+    post "/products/#{product_id}/undo_price_averages_reset"
+    follow_redirect!
+
+    assert_select "#notice", text: "Price averages were restored"
+    assert_select "dt + dd", text: "$350.00", count: 2
+  end
+
   def test_does_not_crash_when_setting_products_price_to_0
     register_store("Store 1")
     register_customer("Arkency")
