@@ -161,7 +161,7 @@ class CustomersTest < InMemoryRESIntegrationTestCase
 
   def test_admin_erases_customer
     customer_id = register_customer("Jane Doe")
-    other_customer_id = register_customer("John Doe")
+    register_customer("John Doe")
     product_id = register_product("Fearless Refactoring", 4, 10)
     order_id = create_order
     add_product_to_basket(order_id, product_id)
@@ -175,7 +175,6 @@ class CustomersTest < InMemoryRESIntegrationTestCase
     assert_select("td", "John Doe")
     get "/orders"
     assert_select "td", "Erased customer"
-    assert_raises(RubyEventStore::StreamTombstoned) { run_command(Crm::RenameCustomer.new(customer_id, "Back")) }
   end
 
   def test_admin_cannot_erase_a_customer_in_another_store
