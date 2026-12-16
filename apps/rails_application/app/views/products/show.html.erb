@@ -14,6 +14,14 @@
   <%= primary_action_button do %>
     <%= link_to 'Edit Product', edit_product_path(@product.id) %>
   <% end %>
+
+  <%= primary_button_to(reset_price_averages_product_path(@product.id)) do %>
+    Reset price averages
+  <% end %>
+
+  <%= primary_button_to(undo_price_averages_reset_product_path(@product.id)) do %>
+    Undo reset
+  <% end %>
 <% end %>
 
 <dl class="mb-8">
@@ -21,11 +29,27 @@
   <dd class="mb-2"><%= @product.name %></dd>
   <dt class="font-bold">Price</dt>
   <dd class="mb-2"><%= number_to_currency @product.price %></dd>
+  <dt class="font-bold">Average of the last 10 prices</dt>
+  <dd class="mb-2"><%= number_to_currency @average_price_last_10 %></dd>
+  <dt class="font-bold">Average price over the last 30 days</dt>
+  <dd class="mb-2"><%= number_to_currency @average_price_last_30_days %></dd>
   <dt class="font-bold">VAT rate</dt>
   <dd class="mb-2"><%= @product.vat_rate_code %></dd>
   <dt class="font-bold">Stock Level</dt>
   <dd class="mb-2 mt-2"><%= @product.stock_level %></dd>
 </dl>
+
+<% if @stock_movements.any? %>
+  <h2 class="mt-6 mb-2 font-bold">Stock movements since the last delivery</h2>
+  <table class="w-full mb-8" id="stock_movements">
+    <% @stock_movements.each do |kind, quantity| %>
+      <tr class="border-t">
+        <td class="py-2"><%= kind %></td>
+        <td class="py-2 text-right"><%= quantity %></td>
+      </tr>
+    <% end %>
+  </table>
+<% end %>
 
 <% if @product.future_prices_calendar.any? %>
   <dl class="pt-4">

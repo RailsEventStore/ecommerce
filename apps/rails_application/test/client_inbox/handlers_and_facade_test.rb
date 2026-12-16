@@ -56,6 +56,21 @@ module ClientInbox
       assert_raises(ActiveRecord::RecordNotFound) { ClientInbox.messages_for_client(client_id, SecureRandom.uuid).find(message_id) }
     end
 
+    def test_erased_client_messages_are_deleted
+      client_id = SecureRandom.uuid
+      other_client_id = SecureRandom.uuid
+      store_id = SecureRandom.uuid
+      register_recipient(client_id, store_id)
+      register_recipient(other_client_id, store_id)
+      publish_message_sent(SecureRandom.uuid, client_id, "Hello Jane")
+      publish_message_sent(SecureRandom.uuid, other_client_id, "Hello John")
+
+      event_store.publish(Crm::CustomerErased.new(data: { customer_id: client_id }))
+
+      assert_empty(ClientInbox.messages_for_client(client_id, store_id))
+      assert_equal(["Hello John"], ClientInbox.messages_for_client(other_client_id, store_id).pluck(:title))
+    end
+
     private
 
     def register_recipient(client_id, store_id)

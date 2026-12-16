@@ -19,9 +19,25 @@ module Processes
       enable_total_order_value_process(event_store, command_bus)
       enable_three_plus_one_free_process(event_store, command_bus)
       enable_invoice_generation_process(event_store, command_bus)
+      close_finished_orders(event_store)
+      erase_customer_data(event_store)
     end
 
     private
+
+    def erase_customer_data(event_store)
+      event_store.subscribe(
+        CustomerErasure.new(event_store),
+        to: [Crm::CustomerErased, Authentication::AccountConnectedToClient, Communication::MessageSent]
+      )
+    end
+
+    def close_finished_orders(event_store)
+      event_store.subscribe(
+        CloseFinishedOrder.new(event_store),
+        to: [Fulfillment::OrderConfirmed, Fulfillment::OrderCancelled]
+      )
+    end
 
     def enable_shipment_process(event_store, command_bus)
       event_store.subscribe(

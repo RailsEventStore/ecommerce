@@ -22,6 +22,7 @@ module Customers
     def call(event_store)
       event_store.subscribe(RegisterCustomer.new, to: [Crm::CustomerRegistered])
       event_store.subscribe(RenameCustomer.new, to: [Crm::CustomerRenamed])
+      event_store.subscribe(EraseCustomer.new, to: [Crm::CustomerErased])
       event_store.subscribe(AssignStoreToCustomer.new, to: [Stores::CustomerRegistered])
       event_store.subscribe(PromoteToVip.new, to: [Crm::CustomerPromotedToVip])
       event_store.subscribe(AssignCustomerToOrder.new, to: [Crm::CustomerAssignedToOrder])

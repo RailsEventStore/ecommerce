@@ -18,6 +18,7 @@ module ClientInbox
       event_store.subscribe(RegisterRecipient.new, to: [Stores::CustomerRegistered])
       event_store.subscribe(CreateMessage.new, to: [Communication::MessageSent])
       event_store.subscribe(ReadMessage.new, to: [Communication::MessageRead])
+      event_store.subscribe(DeleteMessages.new, to: [Crm::CustomerErased])
     end
   end
 
@@ -34,6 +35,12 @@ module ClientInbox
         client_uid: event.data.fetch(:receiver_id),
         title: event.data.fetch(:message)
       )
+    end
+  end
+
+  class DeleteMessages
+    def call(event)
+      Message.where(client_uid: event.data.fetch(:customer_id)).delete_all
     end
   end
 

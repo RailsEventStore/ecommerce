@@ -59,6 +59,31 @@ module Deals
       assert_equal("Other Customer", deal_for(fourth_order_id).customer_name)
     end
 
+    def test_deal_customer_erased
+      other_customer_id = SecureRandom.uuid
+      register_customer(customer_id, "John Doe")
+      register_customer(other_customer_id, "Other Customer")
+      draft_deal(order_id)
+      draft_deal(other_order_id)
+      assign_customer(customer_id, order_id)
+      assign_customer(other_customer_id, other_order_id)
+
+      event_store.publish(Crm::CustomerErased.new(data: { customer_id: customer_id }))
+
+      assert_equal("Erased customer", deal_for(order_id).customer_name)
+      assert_equal("Other Customer", deal_for(other_order_id).customer_name)
+
+      third_order_id = SecureRandom.uuid
+      draft_deal(third_order_id)
+      assign_customer(customer_id, third_order_id)
+      assert_equal("Erased customer", deal_for(third_order_id).customer_name)
+
+      fourth_order_id = SecureRandom.uuid
+      draft_deal(fourth_order_id)
+      assign_customer(other_customer_id, fourth_order_id)
+      assert_equal("Other Customer", deal_for(fourth_order_id).customer_name)
+    end
+
     def test_deal_has_value
       draft_deal(order_id)
       draft_deal(other_order_id)

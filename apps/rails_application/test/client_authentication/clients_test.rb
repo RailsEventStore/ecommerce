@@ -36,7 +36,27 @@ module ClientAuthentication
       refute(clients.find(other_id).correct_password?(password))
     end
 
+    def test_erased_client_can_no_longer_log_in
+      store_id = SecureRandom.uuid
+      client_id = register_client("Jane Doe", store_id)
+      other_id = register_client("Other", store_id)
+      password = SecureRandom.hex(16)
+      set_password(SecureRandom.uuid, client_id, password)
+      set_password(SecureRandom.uuid, other_id, password)
+
+      event_store.publish(Crm::CustomerErased.new(data: { customer_id: client_id }))
+
+      assert_equal([other_id], ClientAuthentication.clients_for_store(store_id).ids)
+      assert(ClientAuthentication.clients_for_store(store_id).find(other_id).correct_password?(password))
+      refute(ClientAuthentication.clients_for_store(store_id).new(id: client_id).correct_password?(password))
+    end
+
     private
+
+    def set_password(account_id, client_id, password)
+      event_store.publish(Authentication::AccountConnectedToClient.new(data: { account_id: account_id, client_id: client_id }))
+      event_store.publish(Authentication::PasswordHashSet.new(data: { account_id: account_id, password_hash: Digest::SHA256.hexdigest(password) }))
+    end
 
     def register_client(name, store_id)
       client_id = SecureRandom.uuid

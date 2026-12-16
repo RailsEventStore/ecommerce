@@ -1,16 +1,7 @@
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 01d2f7cef802f69164b1917caeffed1d6c2af965
-  branch: master
-  glob: contrib/ruby_event_store-process_manager/*.gemspec
-  specs:
-    ruby_event_store-process_manager (0.2.0)
-      ruby_event_store (>= 1.0.0, < 4.0.0)
-
-GIT
-  remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 06576408620104426144e2495c5b9d7a5f23ede4
-  branch: master
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
+  branch: stream-deletion-and-retention
   glob: aggregate_root/*.gemspec
   specs:
     aggregate_root (3.3.0)
@@ -18,8 +9,28 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 06576408620104426144e2495c5b9d7a5f23ede4
-  branch: master
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
+  branch: stream-deletion-and-retention
+  glob: contrib/ruby_event_store-process_manager/*.gemspec
+  specs:
+    ruby_event_store-process_manager (0.2.0)
+      ruby_event_store (>= 1.0.0, < 4.0.0)
+
+GIT
+  remote: https://github.com/RailsEventStore/rails_event_store.git
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
+  branch: stream-deletion-and-retention
+  glob: contrib/ruby_event_store-scavenger/*.gemspec
+  specs:
+    ruby_event_store-scavenger (0.1.0)
+      activerecord (>= 7.2)
+      ruby_event_store (>= 3.2.0)
+      ruby_event_store-active_record (>= 3.2.0)
+
+GIT
+  remote: https://github.com/RailsEventStore/rails_event_store.git
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
+  branch: stream-deletion-and-retention
   glob: rails_event_store/*.gemspec
   specs:
     rails_event_store (3.3.0)
@@ -34,8 +45,8 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 06576408620104426144e2495c5b9d7a5f23ede4
-  branch: master
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
+  branch: stream-deletion-and-retention
   glob: ruby_event_store-active_record/*.gemspec
   specs:
     ruby_event_store-active_record (3.3.0)
@@ -44,8 +55,8 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 06576408620104426144e2495c5b9d7a5f23ede4
-  branch: master
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
+  branch: stream-deletion-and-retention
   glob: ruby_event_store-browser/*.gemspec
   specs:
     ruby_event_store-browser (3.3.0)
@@ -54,8 +65,8 @@ GIT
 
 GIT
   remote: https://github.com/RailsEventStore/rails_event_store.git
-  revision: 06576408620104426144e2495c5b9d7a5f23ede4
-  branch: master
+  revision: 50d6e9d92215680b2c6b446ee14d3454802d592d
+  branch: stream-deletion-and-retention
   glob: ruby_event_store/*.gemspec
   specs:
     ruby_event_store (3.3.0)
@@ -531,6 +542,7 @@ DEPENDENCIES
   ruby_event_store-browser!
   ruby_event_store-cli
   ruby_event_store-process_manager!
+  ruby_event_store-scavenger!
   shellwords
   skylight
   sprockets-rails
@@ -544,6 +556,15 @@ DEPENDENCIES
   turbo-rails
   tzinfo-data
   zlib
+
+CONTENT ADDRESSES
+  rubydex (0.4.4-aarch64-linux) 987027c9 abi=4.0
+  rubydex (0.4.4-arm64-darwin) eb12dc89 abi=4.0
+  rubydex (0.4.4-x86_64-darwin) 96d183cf abi=4.0
+  rubydex (0.4.4-x86_64-linux) 2628331c abi=4.0
+
+RUBY ABIS
+  4.0
 
 RUBY VERSION
   ruby 4.0.10p0

@@ -23,6 +23,7 @@ module OrderHeader
     def call(event_store)
       event_store.subscribe(CreateCustomer.new, to: [Crm::CustomerRegistered])
       event_store.subscribe(RenameCustomer.new, to: [Crm::CustomerRenamed])
+      event_store.subscribe(EraseCustomer.new, to: [Crm::CustomerErased])
       event_store.subscribe(AssignStoreToOrderHeader.new, to: [Stores::OfferRegistered])
       event_store.subscribe(
         ->(event) { draft_order_header(event) },

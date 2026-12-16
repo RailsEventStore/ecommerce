@@ -159,6 +159,32 @@ class CustomersTest < InMemoryRESIntegrationTestCase
     assert_customer_account_status("MegaTron Gmbh", "Create account")
   end
 
+  def test_admin_erases_customer
+    customer_id = register_customer("Jane Doe")
+    register_customer("John Doe")
+    product_id = register_product("Fearless Refactoring", 4, 10)
+    order_id = create_order
+    add_product_to_basket(order_id, product_id)
+    submit_order(customer_id, order_id)
+
+    post("/customers/#{customer_id}/erasure")
+    follow_redirect!
+
+    assert_select("#notice", "Customer was erased")
+    assert_select("td", text: "Jane Doe", count: 0)
+    assert_select("td", "John Doe")
+    get "/orders"
+    assert_select "td", "Erased customer"
+  end
+
+  def test_admin_cannot_erase_a_customer_in_another_store
+    customer_id = register_customer("Other store customer")
+    post(switch_store_path, params: { store_id: register_store("Store 2") })
+
+    post("/customers/#{customer_id}/erasure")
+    assert_response(:not_found)
+  end
+
   def test_update_prevents_access_to_customer_from_another_store
     store_1_id = register_store("Store 1")
     store_2_id = register_store("Store 2")
