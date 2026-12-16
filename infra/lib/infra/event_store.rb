@@ -1,8 +1,8 @@
 module Infra
   class EventStore < SimpleDelegator
-    def self.main(mapper: nil)
+    def self.main(mapper: nil, **options)
       mapper ||= default_mapper
-      client = RailsEventStore::JSONClient.new(mapper: mapper)
+      client = RailsEventStore::JSONClient.new(mapper: mapper, **options)
       new(client)
     end
 
@@ -16,20 +16,12 @@ module Infra
       )
     end
 
-    def self.in_memory
-      new(
-        RubyEventStore::Client.new(
-          repository: RubyEventStore::InMemoryRepository.new
-        )
-      )
+    def self.in_memory(repository: RubyEventStore::InMemoryRepository.new)
+      new(RubyEventStore::Client.new(repository: repository))
     end
 
-    def self.in_memory_rails
-      new(
-        RailsEventStore::Client.new(
-          repository: RubyEventStore::InMemoryRepository.new
-        )
-      )
+    def self.in_memory_rails(repository: RubyEventStore::InMemoryRepository.new)
+      new(RailsEventStore::Client.new(repository: repository))
     end
 
     def subscribe(subscriber, to:)

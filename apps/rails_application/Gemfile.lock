@@ -61,6 +61,17 @@ GIT
     ruby_event_store (3.3.0)
       concurrent-ruby (~> 1.0, >= 1.1.6)
 
+GIT
+  remote: https://github.com/RailsEventStore/rails_event_store.git
+  revision: ad17068f6e1d619e9680bc69c295520a7e2d1ed7
+  branch: stream-deletion-and-retention
+  glob: contrib/ruby_event_store-scavenger/*.gemspec
+  specs:
+    ruby_event_store-scavenger (0.1.0)
+      activerecord (>= 7.2)
+      ruby_event_store (>= 3.2.0)
+      ruby_event_store-active_record (>= 3.2.0)
+
 PATH
   remote: ../../infra
   specs:
@@ -531,6 +542,7 @@ DEPENDENCIES
   ruby_event_store-browser!
   ruby_event_store-cli
   ruby_event_store-process_manager!
+  ruby_event_store-scavenger!
   shellwords
   skylight
   sprockets-rails

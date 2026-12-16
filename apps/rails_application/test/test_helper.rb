@@ -3,6 +3,10 @@ require_relative "../config/environment"
 require "rails/test_help"
 require "mutant/minitest/coverage"
 
+def stream_metadata_aware_repository
+  RubyEventStore::StreamMetadataAwareRepository.new(RubyEventStore::InMemoryRepository.new)
+end
+
 ActiveJob::Base.logger = Logger.new(nil)
 
 class InMemoryTestCase < ActiveSupport::TestCase
@@ -11,7 +15,7 @@ class InMemoryTestCase < ActiveSupport::TestCase
     result = super
     @previous_event_store = Rails.configuration.event_store
     @previous_command_bus = Rails.configuration.command_bus
-    Rails.configuration.event_store = Infra::EventStore.in_memory
+    Rails.configuration.event_store = Infra::EventStore.in_memory(repository: stream_metadata_aware_repository)
     Rails.configuration.command_bus = Arkency::CommandBus.new
 
     configure(Rails.configuration.event_store, Rails.configuration.command_bus)
@@ -137,7 +141,7 @@ class InMemoryRESIntegrationTestCase < ActionDispatch::IntegrationTest
     result = super
     @previous_event_store = Rails.configuration.event_store
     @previous_command_bus = Rails.configuration.command_bus
-    Rails.configuration.event_store = Infra::EventStore.in_memory_rails
+    Rails.configuration.event_store = Infra::EventStore.in_memory_rails(repository: stream_metadata_aware_repository)
     Rails.configuration.command_bus = Arkency::CommandBus.new
 
     Configuration.new.call(Rails.configuration.event_store, Rails.configuration.command_bus)

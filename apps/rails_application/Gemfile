@@ -57,6 +57,7 @@ end
 
 gem "infra", path: "../../infra"
 gem "ruby_event_store-process_manager", github: "RailsEventStore/rails_event_store", branch: "stream-deletion-and-retention", glob: "contrib/ruby_event_store-process_manager/*.gemspec"
+gem "ruby_event_store-scavenger", github: "RailsEventStore/rails_event_store", branch: "stream-deletion-and-retention", glob: "contrib/ruby_event_store-scavenger/*.gemspec"
 
 gem "tzinfo-data"
 
