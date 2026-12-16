@@ -48,6 +48,9 @@ read_models:
   - name: Shipments
     path: app/read_models/shipments
 
+  - name: StockMovements
+    path: app/read_models/stock_movements
+
   - name: TimePromotions
     path: app/read_models/time_promotions
 

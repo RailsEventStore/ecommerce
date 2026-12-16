@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_200000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_210000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -392,6 +392,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_200000) do
     t.string "name"
     t.uuid "uid", null: false
     t.index ["uid"], name: "index_shipments_products_on_uid", unique: true
+  end
+
+  create_table "stock_movements", force: :cascade do |t|
+    t.uuid "product_id", null: false
+    t.jsonb "movements", null: false
+    t.index ["product_id"], name: "index_stock_movements_on_product_id", unique: true
   end
 
   create_table "time_promotions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|

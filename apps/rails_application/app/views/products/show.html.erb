@@ -39,6 +39,18 @@
   <dd class="mb-2 mt-2"><%= @product.stock_level %></dd>
 </dl>
 
+<% if @stock_movements.any? %>
+  <h2 class="mt-6 mb-2 font-bold">Stock movements since the last delivery</h2>
+  <table class="w-full mb-8" id="stock_movements">
+    <% @stock_movements.each do |kind, quantity| %>
+      <tr class="border-t">
+        <td class="py-2"><%= kind %></td>
+        <td class="py-2 text-right"><%= quantity %></td>
+      </tr>
+    <% end %>
+  </table>
+<% end %>
+
 <% if @product.future_prices_calendar.any? %>
   <dl class="pt-4">
     <label for="future_prices" class="mt-6 block font-bold">

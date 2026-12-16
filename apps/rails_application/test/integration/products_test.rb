@@ -111,6 +111,24 @@ class ProductsTest < InMemoryRESIntegrationTestCase
     assert_select "dt + dd", text: "$350.00", count: 2
   end
 
+  def test_product_page_lists_stock_movements_since_the_last_delivery
+    register_store("Store 1")
+    add_available_vat_rate(10, "10S")
+    product_id = register_product("product name", 20, "10S")
+    supply_product(product_id, 10)
+    run_command(Inventory::Reserve.new(product_id, 4))
+    supply_product(product_id, 5)
+    run_command(Inventory::Reserve.new(product_id, 2))
+
+    get "/products/#{product_id}"
+
+    assert_select "#stock_movements tr", count: 2
+    assert_select "#stock_movements tr:nth-child(1) td", text: "Delivered"
+    assert_select "#stock_movements tr:nth-child(1) td", text: "5"
+    assert_select "#stock_movements tr:nth-child(2) td", text: "Reserved"
+    assert_select "#stock_movements tr:nth-child(2) td", text: "2"
+  end
+
   def test_does_not_crash_when_setting_products_price_to_0
     register_store("Store 1")
     register_customer("Arkency")
