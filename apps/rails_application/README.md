@@ -80,6 +80,58 @@ gh workflow run reset_rails_application_db.yml --repo railseventstore/ecommerce 
 Uses the `HEROKU_API_KEY` GitHub secret; no local Heroku credentials are needed.
 If the reset fails, check the logs before retrying; maintenance may remain enabled.
 
+## Running the scavenger on the demo
+
+Stream metadata only records what should go: `max_count`, `max_age`, truncation and
+soft delete take effect on stored links when the scavenger runs. The demo runs it
+with Heroku Scheduler every 10 minutes, outside the web dyno.
+
+The command, run from the repository root as Heroku does:
+
+```shell
+cd apps/rails_application && RES_SCAVENGER=1 bundle exec rake res:scavenge EXECUTE=1 SERIALIZER=json POLICY=purge I_UNDERSTAND_GLOBAL_POSITION_GAPS=1
+```
+
+- `RES_SCAVENGER=1` lets the task run; without it the scavenger refuses, so the
+  web dyno never removes data. Keep it in the command, not in config vars.
+- `SERIALIZER=json` matches the serializer of the event store, as the scavenger
+  writes `StreamScavenged` events.
+- `POLICY=purge` also deletes events no stream links to any more, which an erased
+  customer needs. It leaves gaps in global event positions;
+  `I_UNDERSTAND_GLOBAL_POSITION_GAPS=1` confirms that.
+- Hidden entries are removed 7 days after they were hidden, so a mistaken reset or
+  erasure can be undone with `restore_stream` until then.
+- A run stops after 5 minutes and the next one resumes where it stopped; a lock keeps
+  runs from overlapping.
+
+### Setting it up
+
+1. Deploy the stream retention migrations: merge to `master`, the release phase runs
+   `db:migrate`.
+2. Check what a run would do, without changing anything:
+
+   ```shell
+   heroku run --app=res-ecommerce-rails "cd apps/rails_application && RES_SCAVENGER=1 bundle exec rake res:scavenge SERIALIZER=json POLICY=purge I_UNDERSTAND_GLOBAL_POSITION_GAPS=1"
+   ```
+
+3. Add the scheduler add-on:
+
+   ```shell
+   heroku addons:create scheduler:standard --app=res-ecommerce-rails
+   ```
+
+4. Open it with `heroku addons:open scheduler --app=res-ecommerce-rails`, choose
+   **Add Job**, set **Every 10 minutes**, paste the command above and save.
+5. After the first scheduled run, check the result:
+
+   ```shell
+   heroku logs --app=res-ecommerce-rails --dyno=scheduler
+   heroku run --app=res-ecommerce-rails "cd apps/rails_application && RES_SCAVENGER=1 bundle exec rake res:scavenge:status"
+   ```
+
+To stop it, delete the job in the scheduler dashboard, or remove the add-on with
+`heroku addons:destroy scheduler --app=res-ecommerce-rails`.
+
 ## Big Picture
 
 In event-driven architectures, navigation between events and handlers can be 
