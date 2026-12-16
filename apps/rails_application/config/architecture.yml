@@ -109,6 +109,9 @@ processes:
   - name: Processes::ConfirmOrderOnPaymentCaptured
     path: app/processes/processes/confirm_order_on_payment_captured.rb
 
+  - name: Processes::CustomerErasure
+    path: app/processes/processes/customer_erasure.rb
+
   - name: Processes::InvoiceGeneration
     path:
       - app/processes/processes/invoice_generation.rb

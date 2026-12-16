@@ -30,6 +30,15 @@ command_bus.call(Stores::NameStore.new(store_2_id, Stores::StoreName.new(value: 
 
 end
 
+forgotten_customer_id = SecureRandom.uuid
+[
+  Crm::RegisterCustomer.new(forgotten_customer_id, "Forgotten Ltd"),
+  Stores::RegisterCustomer.new(store_1_id, forgotten_customer_id),
+  Crm::EraseCustomer.new(forgotten_customer_id)
+].each do |command|
+  command_bus.call(command)
+end
+
 [
   ["DDDVeteran", 'ddd', 5],
   ["VIP", 'vip', 15],

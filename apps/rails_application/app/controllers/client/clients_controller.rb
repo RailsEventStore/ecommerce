@@ -26,5 +26,11 @@ module Client
       reset_session
       redirect_to clients_path
     end
+
+    def erase_account
+      command_bus.(Crm::EraseCustomer.new(current_client_id))
+      reset_session
+      redirect_to clients_path, notice: "Your account was deleted"
+    end
   end
 end

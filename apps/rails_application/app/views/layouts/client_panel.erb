@@ -22,6 +22,7 @@
               <%= secondary_action_button do %>
                 <% link_to('Log out', logout_path) %>
               <% end %>
+              <%= button_to "Delete my account", client_erase_account_path, form: { class: "inline", data: { turbo_confirm: "Delete your account and personal data for good?" } }, class: "ml-2 inline-flex items-center px-4 py-2 border rounded-md shadow-xs text-sm font-medium border-red-300 text-red-700 bg-white hover:bg-red-50" %>
             <% end %>
           </h1>
         </div>
