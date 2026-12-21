@@ -283,7 +283,7 @@ GEM
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
-    msgpack (1.8.7)
+    msgpack (1.8.8)
     mutant (0.17.1)
       diff-lcs (>= 1.6, < 3)
       irb (~> 1.15)
@@ -300,7 +300,7 @@ GEM
     net-http (0.11.1)
       net-protocol (>= 0.3.0)
       uri (>= 0.11.1)
-    net-imap (0.6.9)
+    net-imap (0.6.10)
       date
       net-protocol
     net-pop (0.1.2)
