@@ -127,7 +127,7 @@ GEM
       activesupport (>= 6.0)
       ruby_event_store (>= 2.0.0, < 4.0.0)
     securerandom (0.4.1)
-    sorbet-runtime (0.6.13798)
+    sorbet-runtime (0.6.13820)
     stringio (3.2.3)
     strscan (3.2.1)
     tempfile (0.3.2)
