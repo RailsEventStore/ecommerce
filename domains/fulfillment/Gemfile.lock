@@ -104,7 +104,7 @@ GEM
       stringio
     racc (1.8.1)
     rake (13.4.2)
-    rbs (4.3.0)
+    rbs (4.4.1)
       logger
       prism (>= 1.6.0)
       tsort
@@ -113,7 +113,7 @@ GEM
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
-    regexp_parser (2.13.4)
+    regexp_parser (2.14.0)
     reline (0.8.0)
       io-console (~> 0.9)
     ruby_event_store (3.3.0)
@@ -138,7 +138,7 @@ GEM
       parser (>= 3.3.0)
       prism (>= 1.5.1)
     uri (1.1.4)
-    zeitwerk (2.8.3)
+    zeitwerk (2.8.4)
 
 PLATFORMS
   arm64-darwin
