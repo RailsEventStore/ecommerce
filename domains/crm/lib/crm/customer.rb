@@ -5,6 +5,7 @@ module Crm
     AlreadyVip = Class.new(StandardError)
     AlreadyRegistered = Class.new(StandardError)
     NotExists = Class.new(StandardError)
+    AlreadyErased = Class.new(StandardError)
 
     def initialize(id)
       @id = id
@@ -38,6 +39,16 @@ module Crm
         )
     end
 
+    def erase
+      raise NotExists unless @registered
+      raise AlreadyErased if @erased
+      apply CustomerErased.new(
+          data: {
+            customer_id: @id
+          }
+        )
+    end
+
     on CustomerRegistered do |event|
       @registered = true
     end
@@ -47,6 +58,10 @@ module Crm
 
     on CustomerPromotedToVip do |event|
       @vip = true
+    end
+
+    on CustomerErased do |event|
+      @erased = true
     end
   end
 end

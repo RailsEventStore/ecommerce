@@ -3,6 +3,21 @@ require_relative "../config/environment"
 require "rails/test_help"
 require "mutant/minitest/coverage"
 
+def stream_metadata_aware_repository
+  RubyEventStore::StreamMetadataAwareRepository.new(RubyEventStore::InMemoryRepository.new)
+end
+
+def scavenge
+  RubyEventStore::Scavenger::Runner.active_record(
+    serializer: JSON,
+    allow_in_process: true,
+    grace_period: 0,
+    force: true,
+    policy: :purge,
+    confirm: :i_understand_global_position_gaps
+  ).call(dry_run: false)
+end
+
 ActiveJob::Base.logger = Logger.new(nil)
 
 class InMemoryTestCase < ActiveSupport::TestCase
@@ -11,7 +26,7 @@ class InMemoryTestCase < ActiveSupport::TestCase
     result = super
     @previous_event_store = Rails.configuration.event_store
     @previous_command_bus = Rails.configuration.command_bus
-    Rails.configuration.event_store = Infra::EventStore.in_memory
+    Rails.configuration.event_store = Infra::EventStore.in_memory(repository: stream_metadata_aware_repository)
     Rails.configuration.command_bus = Arkency::CommandBus.new
 
     configure(Rails.configuration.event_store, Rails.configuration.command_bus)
@@ -27,6 +42,16 @@ class InMemoryTestCase < ActiveSupport::TestCase
 
   def configure(event_store, command_bus)
     Configuration.new.call(event_store, command_bus)
+  end
+
+  def run_command(command)
+    Rails.configuration.command_bus.call(command)
+  end
+end
+
+class RealRESTestCase < ActiveSupport::TestCase
+  def event_store
+    Rails.configuration.event_store
   end
 
   def run_command(command)
@@ -137,7 +162,7 @@ class InMemoryRESIntegrationTestCase < ActionDispatch::IntegrationTest
     result = super
     @previous_event_store = Rails.configuration.event_store
     @previous_command_bus = Rails.configuration.command_bus
-    Rails.configuration.event_store = Infra::EventStore.in_memory_rails
+    Rails.configuration.event_store = Infra::EventStore.in_memory_rails(repository: stream_metadata_aware_repository)
     Rails.configuration.command_bus = Arkency::CommandBus.new
 
     Configuration.new.call(Rails.configuration.event_store, Rails.configuration.command_bus)

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_210000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -191,11 +191,34 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
     t.uuid "event_id", null: false
     t.integer "position"
     t.string "stream", null: false
+    t.datetime "truncated_at"
     t.index ["created_at"], name: "index_event_store_events_in_streams_on_created_at"
     t.index ["event_id"], name: "index_event_store_events_in_streams_on_event_id"
     t.index ["stream", "event_id"], name: "index_event_store_events_in_streams_on_stream_and_event_id", unique: true
-    t.index ["stream", "id"], name: "index_event_store_events_in_streams_on_stream_and_id"
+    t.index ["stream", "id"], name: "index_event_store_events_in_streams_on_stream_and_id_visible", where: "(truncated_at IS NULL)"
     t.index ["stream", "position"], name: "index_event_store_events_in_streams_on_stream_and_position", unique: true
+  end
+
+  create_table "event_store_scavenger_state", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "status", null: false
+    t.string "stream"
+    t.string "last_stream"
+    t.datetime "updated_at", null: false
+    t.string "locked_by"
+    t.datetime "locked_at"
+    t.index ["name"], name: "index_event_store_scavenger_state_on_name", unique: true
+  end
+
+  create_table "event_store_streams_metadata", force: :cascade do |t|
+    t.string "stream", null: false
+    t.integer "max_count"
+    t.integer "max_age"
+    t.integer "truncate_before"
+    t.bigint "truncated_upto_id"
+    t.datetime "soft_deleted_at"
+    t.datetime "tombstoned_at"
+    t.index ["stream"], name: "index_event_store_streams_metadata_on_stream", unique: true
   end
 
   create_table "invoice_items", force: :cascade do |t|
@@ -296,6 +319,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
     t.uuid "store_id"
   end
 
+  create_table "price_averages_last_10", force: :cascade do |t|
+    t.uuid "product_id", null: false
+    t.decimal "average", precision: 12, scale: 4, null: false
+    t.index ["product_id"], name: "index_price_averages_last_10_on_product_id", unique: true
+  end
+
+  create_table "price_averages_last_30_days", force: :cascade do |t|
+    t.uuid "product_id", null: false
+    t.decimal "average", precision: 12, scale: 4, null: false
+    t.index ["product_id"], name: "index_price_averages_last_30_days_on_product_id", unique: true
+  end
+
   create_table "products", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "available"
     t.uuid "catalog_product_id"
@@ -357,6 +392,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
     t.string "name"
     t.uuid "uid", null: false
     t.index ["uid"], name: "index_shipments_products_on_uid", unique: true
+  end
+
+  create_table "stock_movements", force: :cascade do |t|
+    t.uuid "product_id", null: false
+    t.jsonb "movements", null: false
+    t.index ["product_id"], name: "index_stock_movements_on_product_id", unique: true
   end
 
   create_table "time_promotions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|

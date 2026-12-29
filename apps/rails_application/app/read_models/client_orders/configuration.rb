@@ -101,6 +101,7 @@ module ClientOrders
 
       event_store.subscribe(CreateCustomer.new, to: [Crm::CustomerRegistered])
       event_store.subscribe(RenameCustomer.new, to: [Crm::CustomerRenamed])
+      event_store.subscribe(EraseCustomer.new, to: [Crm::CustomerErased])
       event_store.subscribe(OrderHandlers::AssignCustomerToOrder.new, to: [Crm::CustomerAssignedToOrder])
 
       event_store.subscribe(ProductHandlers::ChangeProductName.new, to: [ProductCatalog::ProductNamed])

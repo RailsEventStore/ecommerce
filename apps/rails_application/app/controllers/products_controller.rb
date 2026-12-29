@@ -21,6 +21,9 @@ class ProductsController < ApplicationController
 
   def show
     @product = Products.find_product(params[:id])
+    @average_price_last_10 = PriceAverageLast10.average_price(params[:id])
+    @average_price_last_30_days = PriceAverageLast30Days.average_price(params[:id])
+    @stock_movements = StockMovements.since_last_delivery(params[:id])
   end
 
   def new

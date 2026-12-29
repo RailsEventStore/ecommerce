@@ -35,6 +35,8 @@ Rails.application.routes.draw do
     resources :supplies, only: [:new, :create]
     member do
       post :add_future_price, to: "product/future_price#add_future_price", as: "add_future_price"
+      post :reset_price_averages, to: "product/price_averages#reset", as: "reset_price_averages"
+      post :undo_price_averages_reset, to: "product/price_averages#undo_reset", as: "undo_price_averages_reset"
     end
   end
 
@@ -44,6 +46,7 @@ Rails.application.routes.draw do
 
   resources :customers, only: [:new, :create, :index, :update, :show] do
     resource :account, only: [:new, :create], module: :customers
+    resource :erasure, only: [:create], module: :customers
   end
 
   resources :client_orders, only: [:index, :show, :new, :edit, :update, :create], controller: 'client/orders' do
@@ -65,6 +68,7 @@ Rails.application.routes.draw do
 
   post :login, to: "client/clients#login"
   get :logout, to: "client/clients#logout"
+  post "client/erase_account", to: "client/clients#erase_account", as: :client_erase_account
   get "clients", to: "client/clients#index"
   get "client/products", to: "client/products#index"
   get "client/inbox", to: "client/inbox#index"

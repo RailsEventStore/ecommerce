@@ -27,6 +27,7 @@ module ClientAuthentication
       clients.subscribe_copy(Stores::CustomerRegistered, :store_id)
       event_store.subscribe(CreateAccount.new, to: [Authentication::AccountConnectedToClient])
       event_store.subscribe(SetPassword.new, to: [Authentication::PasswordHashSet])
+      event_store.subscribe(EraseClient.new, to: [Crm::CustomerErased])
     end
   end
 end

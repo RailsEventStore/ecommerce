@@ -33,6 +33,12 @@ read_models:
   - name: Orders
     path: app/read_models/orders
 
+  - name: PriceAverageLast10
+    path: app/read_models/price_average_last_10
+
+  - name: PriceAverageLast30Days
+    path: app/read_models/price_average_last_30_days
+
   - name: Products
     path: app/read_models/products
 
@@ -41,6 +47,9 @@ read_models:
 
   - name: Shipments
     path: app/read_models/shipments
+
+  - name: StockMovements
+    path: app/read_models/stock_movements
 
   - name: TimePromotions
     path: app/read_models/time_promotions
@@ -94,8 +103,14 @@ processes:
   - name: Processes::ApplyTimePromotion
     path: app/processes/processes/apply_time_promotion.rb
 
+  - name: Processes::CloseFinishedOrder
+    path: app/processes/processes/close_finished_order.rb
+
   - name: Processes::ConfirmOrderOnPaymentCaptured
     path: app/processes/processes/confirm_order_on_payment_captured.rb
+
+  - name: Processes::CustomerErasure
+    path: app/processes/processes/customer_erasure.rb
 
   - name: Processes::InvoiceGeneration
     path:

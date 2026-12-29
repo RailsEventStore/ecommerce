@@ -15,6 +15,25 @@ class ClientInboxTest < InMemoryRESIntegrationTestCase
     assert_message_read("Welcome to our platform!", /minute ago/)
   end
 
+  def test_customer_deletes_own_account
+    register_store("Test Store")
+    customer_id = register_customer("Jane Doe")
+    other_customer_id = register_customer("John Doe")
+    login(customer_id)
+
+    post "/client/erase_account"
+    follow_redirect!
+
+    assert_select("#notice", "Your account was deleted")
+    assert_select("option", text: "Jane Doe", count: 0)
+    assert_select("option", "John Doe")
+    get "/client/inbox"
+    assert_redirected_to(clients_path)
+    login(other_customer_id)
+    get "/client/inbox"
+    assert_message_unread("Welcome to our platform!", /minute ago/)
+  end
+
   def test_switching_stores_protects_the_inbox_and_unread_status
     first_store = register_store("First")
     owner = register_customer("Owner")

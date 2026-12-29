@@ -27,6 +27,9 @@ module Deals
       when Crm::CustomerRenamed
         Customer.find_by!(customer_id: event.data.fetch(:customer_id)).update!(name: event.data.fetch(:name))
         Deal.where(customer_id: event.data.fetch(:customer_id)).update_all(customer_name: event.data.fetch(:name))
+      when Crm::CustomerErased
+        Customer.find_by!(customer_id: event.data.fetch(:customer_id)).update!(name: "Erased customer")
+        Deal.where(customer_id: event.data.fetch(:customer_id)).update_all(customer_name: "Erased customer")
       when Crm::CustomerAssignedToOrder
         find_deal(event).update!(customer_name: find_customer(event).name, customer_id: event.data.fetch(:customer_id))
       when Processes::TotalOrderValueUpdated
@@ -60,6 +63,7 @@ module Deals
         Stores::OfferRegistered,
         Crm::CustomerRegistered,
         Crm::CustomerRenamed,
+        Crm::CustomerErased,
         Crm::CustomerAssignedToOrder,
         Processes::TotalOrderValueUpdated,
         Fulfillment::OrderRegistered,
